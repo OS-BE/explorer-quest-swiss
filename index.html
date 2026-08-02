@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malika's Explorer Quest 🧭</title>
+<style>
+  :root{
+    --ink:#2a2350; --soft:#6b6392; --paper:#fffdf7; --line:#efe7d8;
+    --lugano:#1a936f; --luganobg:#e7f6ef;
+    --milan:#e4572e; --milanbg:#fff0ea;
+    --abu:#c78a1e; --abubg:#fdf3df;
+    --como:#2a76c4;
+    --ok:#1f9d55; --okbg:#e4f7ec; --no:#d64545;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;color:var(--ink);
+    font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.5;
+    background:
+      radial-gradient(circle at 12% 8%, #ffe9d6 0, transparent 38%),
+      radial-gradient(circle at 88% 18%, #e2f6ee 0, transparent 40%),
+      radial-gradient(circle at 80% 92%, #fbeecf 0, transparent 42%),
+      var(--paper);}
+  .wrap{max-width:780px;margin:0 auto;padding:22px 15px 70px;}
+  .hero{background:linear-gradient(135deg,#ff9a5a,#ff6f91 45%,#a06bd6);color:#fff;
+    border-radius:26px;padding:24px;text-align:center;box-shadow:0 10px 30px rgba(160,107,214,.28);}
+  .hero h1{margin:6px 0 4px;font-size:1.85rem;text-shadow:0 2px 0 rgba(0,0,0,.08);}
+  .hero p{margin:0;opacity:.96;}
+  .trail{margin-top:14px;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;font-weight:bold;font-size:.9rem;}
+  .trail .s{background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);border-radius:18px;padding:3px 11px;cursor:pointer;transition:.15s;}
+  .trail .s:hover{background:rgba(255,255,255,.4);transform:translateY(-1px);}
+  /* tabs */
+  .tabs{display:flex;gap:8px;margin:16px 0 0;}
+  .tabbtn{flex:1;padding:11px 8px;border-radius:16px;border:2px solid var(--line);background:#fff;
+    font-family:inherit;font-weight:bold;font-size:1.02rem;cursor:pointer;color:var(--soft);transition:.15s;}
+  .tabbtn.on{background:linear-gradient(135deg,#ff9a5a,#a06bd6);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(160,107,214,.3);}
+  /* encyclopedia */
+  .e-card{background:#fff;border:2px solid var(--line);border-left:7px solid var(--como);border-radius:18px;
+    padding:16px 18px;margin:14px 0;box-shadow:0 2px 8px rgba(80,60,40,.06);}
+  .e-card.ch{border-left-color:var(--lugano);} .e-card.it{border-left-color:var(--milan);}
+  .e-card.ae{border-left-color:var(--abu);} .e-card.lake{border-left-color:var(--como);}
+  .e-card h3{margin:0;font-size:1.3rem;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .e-tag{font-size:.68rem;font-weight:bold;padding:3px 9px;border-radius:12px;color:#fff;background:var(--soft);text-transform:uppercase;letter-spacing:.04em;}
+  .ch .e-tag{background:var(--lugano);} .it .e-tag{background:var(--milan);} .ae .e-tag{background:var(--abu);} .lake .e-tag{background:var(--como);}
+  .e-quick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;}
+  .e-quick span{font-size:.78rem;background:#f6f3ea;border:1.5px solid var(--line);border-radius:14px;padding:3px 10px;color:#5a5340;}
+  .e-card h4{margin:14px 0 4px;font-size:.95rem;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;}
+  .e-card p{margin:4px 0 8px;font-size:.97rem;}
+  .e-card ul{margin:4px 0 8px;padding-left:20px;}
+  .e-card li{margin-bottom:6px;font-size:.95rem;}
+  .wow{background:linear-gradient(135deg,#fff3d6,#ffe4ef);border:2px dashed #f0c15a;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:.95rem;}
+  .wow b{color:#a8631a;}
+  .board{position:sticky;top:0;z-index:20;margin:16px 0;background:#fff;border:2px solid var(--line);
+    border-radius:20px;padding:14px 16px;box-shadow:0 6px 18px rgba(80,60,40,.1);}
+  .brow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .pts{font-size:1.05rem;font-weight:bold;}
+  .pts .n{display:inline-block;min-width:34px;text-align:center;background:#fff3d6;border:2px solid #f0d79a;
+    border-radius:12px;padding:1px 8px;color:#a9781a;font-size:1.2rem;}
+  .badge-now{font-weight:bold;font-size:1.02rem;text-align:right;}
+  .badge-now .b{font-size:1.15rem;}
+  .reset{background:#f3eee2;border:2px solid var(--line);border-radius:12px;padding:5px 12px;cursor:pointer;font-weight:bold;color:var(--soft);font-family:inherit;}
+  .reset:hover{background:#ece4d2;}
+  .mission{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
+  .m{font-size:.82rem;font-weight:bold;padding:4px 10px;border-radius:14px;background:#f4f0e6;border:2px solid var(--line);color:var(--soft);}
+  .m.done{background:var(--okbg);border-color:#bfe6cd;color:var(--ok);}
+  .ladder{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .rung{text-align:center;font-size:.72rem;font-weight:bold;padding:7px 4px;border-radius:12px;background:#f7f3ea;border:2px solid var(--line);color:#b6ad98;}
+  .rung .e{font-size:1.2rem;display:block;filter:grayscale(1);opacity:.5;}
+  .rung.on{background:#fff;border-color:#ffcf5a;color:var(--ink);box-shadow:0 3px 10px rgba(255,180,60,.25);}
+  .rung.on .e{filter:none;opacity:1;}
+  .rung small{display:block;color:var(--soft);font-weight:normal;}
+  .banner{margin-top:12px;background:linear-gradient(135deg,#ffe29a,#ffd6e8);border:2px solid #ffcf5a;border-radius:14px;
+    padding:10px 14px;text-align:center;font-weight:bold;color:#8a5a12;display:none;}
+  .banner.show{display:block;animation:pop .5s;}
+  @keyframes pop{0%{transform:scale(.8);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  .how{background:#fff;border:2px dashed #ffc7a8;border-radius:18px;padding:14px 18px;margin:16px 0;}
+  .how h3{margin:0 0 6px;color:var(--milan);}
+  .how ol{margin:6px 0 0;padding-left:20px;}
+  .how li{margin-bottom:5px;}
+  .dest{border-radius:22px;padding:18px 16px 8px;margin:20px 0;border:2px solid var(--line);}
+  .dest.lugano{background:var(--luganobg);}
+  .dest.milan{background:var(--milanbg);}
+  .dest.abu{background:var(--abubg);}
+  .dest h2{margin:0 0 3px;font-size:1.45rem;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+  .lugano h2{color:var(--lugano);} .milan h2{color:var(--milan);} .abu h2{color:var(--abu);}
+  .flag{font-size:.72rem;font-weight:bold;padding:3px 9px;border-radius:13px;color:#fff;}
+  .lugano .flag{background:var(--lugano);} .milan .flag{background:var(--milan);} .abu .flag{background:var(--abu);}
+  .intro{font-size:.98rem;margin:6px 2px 12px;}
+  .act{background:#fff;border:2px solid var(--line);border-radius:16px;margin:0 0 12px;overflow:hidden;}
+  .act-head{display:flex;align-items:center;gap:12px;padding:12px 14px;}
+  .act-em{font-size:1.5rem;}
+  .act-title{font-weight:bold;font-size:1.04rem;flex:1;}
+  .choose{border:0;border-radius:12px;padding:8px 14px;cursor:pointer;font-weight:bold;font-family:inherit;font-size:.9rem;color:#fff;white-space:nowrap;}
+  .lugano .choose{background:var(--lugano);} .milan .choose{background:var(--milan);} .abu .choose{background:var(--abu);}
+  .act.chosen .choose{background:#e9e3d5;color:var(--soft);}
+  .act.chosen{border-color:#ffcf5a;box-shadow:0 4px 14px rgba(255,180,60,.16);}
+  .quiz{display:none;padding:2px 14px 14px;border-top:2px dashed var(--line);}
+  .act.chosen .quiz{display:block;}
+  .qhint{font-size:.85rem;color:var(--soft);margin:10px 0;}
+  .q{margin:12px 0;padding:12px;border-radius:14px;background:#faf8f2;border:2px solid var(--line);}
+  .q.correct{background:var(--okbg);border-color:#bfe6cd;}
+  .q .qt{font-weight:bold;margin-bottom:9px;}
+  .q .qt .num{color:var(--soft);}
+  .opts{display:flex;flex-direction:column;gap:7px;}
+  .opt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:11px;padding:9px 12px;cursor:pointer;font-family:inherit;font-size:.98rem;transition:.12s;}
+  .opt:hover{border-color:#c9bfae;}
+  .opt:disabled{cursor:default;}
+  .opt.right{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:bold;}
+  .opt.wrong{background:#fdecec;border-color:var(--no);color:var(--no);animation:shake .3s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+  .qmsg{margin-top:8px;font-weight:bold;font-size:.9rem;min-height:1.1em;}
+  .qmsg.ok{color:var(--ok);} .qmsg.bad{color:var(--no);} .qmsg.warn{color:#b06a12;}
+  .q.failed{background:#f4eee2;border-color:#e5d6b8;opacity:.92;}
+  .opt.locked{opacity:.5;}
+  /* discover topics */
+  .tp{color:var(--como);border-bottom:2px dotted var(--como);cursor:pointer;font-style:normal;font-weight:inherit;}
+  .tp:hover{background:#e8f1fb;border-radius:4px;}
+  .tpnote{font-size:.85rem;color:var(--soft);margin:2px 2px 12px;}
+  .tpnote .tp{font-size:.85rem;}
+  #ovl{display:none;position:fixed;inset:0;background:rgba(42,35,80,.45);z-index:50;padding:20px 12px;overflow:auto;}
+  #ovl.open{display:flex;align-items:flex-start;justify-content:center;}
+  .card{background:#fffdf7;border-radius:22px;max-width:560px;width:100%;margin:auto;box-shadow:0 20px 60px rgba(20,10,60,.35);
+    animation:pop .25s;overflow:hidden;}
+  .card .chead{display:flex;align-items:center;gap:10px;padding:14px 18px;background:linear-gradient(135deg,#8ec5fc,#e0c3fc);color:#33306a;}
+  .card .chead h3{margin:0;font-size:1.25rem;flex:1;}
+  .cx{border:0;background:rgba(255,255,255,.6);border-radius:10px;font-size:1.05rem;font-weight:bold;cursor:pointer;padding:4px 12px;font-family:inherit;color:#33306a;}
+  .card .art{background:#fff;padding:10px 14px 0;text-align:center;}
+  .card .art svg{max-width:100%;height:auto;}
+  .card .body{padding:6px 20px 18px;font-size:.98rem;}
+  .card .body p{margin:10px 0;}
+  .card .lookfor{background:#fff7e3;border:2px dashed #f0d79a;border-radius:12px;padding:9px 13px;font-size:.9rem;margin-top:12px;}
+  .foot{text-align:center;margin-top:22px;color:var(--soft);font-size:.92rem;}
+  @media(max-width:520px){.ladder{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div style="font-size:1.5rem;">🧭 ✨ 🎒</div>
+    <h1>Malika's Explorer Quest</h1>
+    <p>Explore, think hard, and crack the challenges to earn your badges!</p>
+    <div class="trail">
+      <span class="s" data-jump="lugano">🇨🇭 Lugano</span><span class="s" data-jump="como">🌊 Lake Como</span><span class="s" data-jump="milan">🇮🇹 Milan</span><span class="s" data-jump="abu">🇦🇪 Abu Dhabi</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tabbtn on" data-tab="quest">🧭 Quest</button>
+    <button class="tabbtn" data-tab="ency">📚 Encyclopedia</button>
+  </div>
+
+  <div class="board qv">
+    <div class="brow">
+      <div class="pts">⭐ Points: <span class="n" id="points">0</span></div>
+      <div class="badge-now" id="badgeNow"><span class="b">🎯</span> No badge yet — keep exploring!</div>
+      <button class="reset" id="resetBtn">↺ Reset</button>
+    </div>
+    <div class="mission" id="mission"></div>
+    <div class="ladder" id="ladder"></div>
+    <div class="banner" id="banner"></div>
+    <div id="storeNote" style="margin-top:10px;font-size:.8rem;font-weight:bold;text-align:center;border-radius:12px;padding:6px 10px;"></div>
+  </div>
+
+  <div class="how qv">
+    <h3>🎮 How to play</h3>
+    <ol>
+      <li>In each place there are <b>5–6 adventures</b>. Choose the ones you like (at least one in each place).</li>
+      <li>Choosing an adventure opens <b>5 challenge questions</b> — history, science, art and culture. Some clues you can only crack by exploring while you're there! 🔎</li>
+      <li>Words with a <span class="tp" data-tp="leonardo">dotted underline</span> are secret doors — <b>tap them</b> to open an illustrated mini-story and learn the full background before you answer. 📖</li>
+      <li>Each right answer = <b>1 point</b>, and you get just <b>2 tries</b> per question. A second wrong locks it — no clicking around!</li>
+      <li>Climb the ladder: <b>10 points</b> = Young Explorer 🌟, <b>15</b> = Experienced 🎖️, <b>20</b> = Greatest 🏆, and <b>25</b> = the Legendary super-prize! 👑</li>
+    </ol>
+  </div>
+
+  <div id="game" class="qv"></div>
+
+  <div id="ency" style="display:none"></div>
+
+  <div class="foot">Look closely, think hard, and have the best adventure, Malika! ❤️</div>
+</div>
+
+<div id="ovl"><div class="card" id="card"></div></div>
+
+<script>
+/* ============ DISCOVER TOPICS (tap a dotted word to open) ============ */
+const TOPICS = {
+  leonardo:{ title:"Leonardo da Vinci", em:"🎨",
+    triggers:["Leonardo da Vinci","Leonardo"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><rect x="10" y="10" width="110" height="110" fill="none" stroke="#c8961e" stroke-width="3"/><circle cx="65" cy="65" r="55" fill="none" stroke="#2a76c4" stroke-width="3"/><g stroke="#2a2350" stroke-width="3" stroke-linecap="round" fill="none"><circle cx="65" cy="35" r="9" fill="#ffe9d6"/><line x1="65" y1="44" x2="65" y2="85"/><line x1="65" y1="55" x2="30" y2="45"/><line x1="65" y1="55" x2="100" y2="45"/><line x1="65" y1="55" x2="25" y2="70"/><line x1="65" y1="55" x2="105" y2="70"/><line x1="65" y1="85" x2="42" y2="115"/><line x1="65" y1="85" x2="88" y2="115"/><line x1="65" y1="85" x2="30" y2="105"/><line x1="65" y1="85" x2="100" y2="105"/></g><g transform="translate(135,20)" stroke="#6b6392" fill="none" stroke-width="2"><rect x="0" y="0" width="75" height="95" rx="4" fill="#fff7e3"/><path d="M8 15 h58 M8 25 h58 M8 35 h40 M8 55 h58 M8 65 h58 M8 75 h30" /><path d="M50 38 q14 -12 16 4 q-16 4 -16 -4" fill="#ffd6a8" stroke="#c8961e"/></g><text x="172" y="112" font-size="9" text-anchor="middle" fill="#6b6392">his mirror-writing notebook</text></svg>`,
+    story:[
+      "Leonardo da Vinci (1452–1519) was the ultimate 'Renaissance man': painter, engineer, anatomist, musician and inventor all at once — a true <b>polymath</b>. He painted the <b>Mona Lisa</b> and <b>The Last Supper</b> (which is in Milan!), yet he thought of himself just as much as a scientist, filling over 7,000 notebook pages with sketches of flying machines, water pumps, bridges and the insides of the human body.",
+      "He worked in Milan for nearly 20 years for Duke Ludovico Sforza, and his famous <b>Vitruvian Man</b> drawing — a man in a circle and a square — explores the mathematics hidden in the human body. Being left-handed, he wrote right-to-left in 'mirror writing', so his notes can only be read easily in a mirror!"
+    ],
+    look:"In Milan, hunt for Leonardo everywhere: his aerial screw and machine models at the Science Museum, his tree-painted room at Sforza Castle, and his statue outside La Scala."},
+  como:{ title:"Lake Como", em:"🌊",
+    triggers:["Lake Como"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><rect x="0" y="0" width="220" height="130" rx="10" fill="#e7f6ef"/><path d="M108 12 C104 30 102 44 104 58 C90 74 72 92 62 108 M104 58 C114 74 128 88 142 102" stroke="#2a76c4" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="104" cy="58" r="5" fill="#e4572e"/><text x="115" y="55" font-size="10" fill="#2a2350" font-weight="bold">Bellagio</text><circle cx="62" cy="108" r="4" fill="#2a2350"/><text x="30" y="122" font-size="10" fill="#2a2350" font-weight="bold">Como</text><circle cx="142" cy="102" r="4" fill="#2a2350"/><text x="150" y="112" font-size="10" fill="#2a2350" font-weight="bold">Lecco</text><circle cx="108" cy="14" r="4" fill="#2a2350"/><text x="118" y="16" font-size="10" fill="#2a2350" font-weight="bold">Colico</text><path d="M20 30 l10 -14 l10 14 z M40 34 l9 -12 l9 12 z M180 28 l10 -14 l10 14 z" fill="#1a936f"/><text x="110" y="127" font-size="9" text-anchor="middle" fill="#6b6392">the upside-down "Y" — carved by Ice-Age glaciers</text></svg>`,
+    story:[
+      "Lake Como, in northern Italy, is shaped like an upside-down letter <b>Y</b> — a shape gouged out by enormous glaciers during the Ice Age. It is one of Europe's deepest lakes: at over 400 m deep, its rocky bottom actually lies <b>below sea level</b>! The deep water stores summer warmth, giving the shore a gentle <b>microclimate</b> where palm trees and camellias grow in sight of snowy Alps.",
+      "The town of <b>Bellagio</b>, 'the Pearl of the Lake', sits exactly where the three branches meet. Como town itself grew rich on <b>silk</b>-making and was home to <b>Alessandro Volta</b>, inventor of the battery. Writers, composers and film-makers have loved this lake for 2,000 years — even ancient Romans built holiday villas here."
+    ],
+    look:"From the boat, spot grand villas with their own water-gates, and see if you can tell where the three arms of the 'Y' join at Bellagio."},
+  volta:{ title:"Alessandro Volta & the first battery", em:"🔋",
+    triggers:["Alessandro Volta","Volta"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><g transform="translate(85,12)"><rect x="0" y="0" width="50" height="10" fill="#b8b8c4"/><rect x="0" y="12" width="50" height="10" fill="#d98f4e"/><rect x="0" y="24" width="50" height="10" fill="#8fb4d9"/><rect x="0" y="36" width="50" height="10" fill="#b8b8c4"/><rect x="0" y="48" width="50" height="10" fill="#d98f4e"/><rect x="0" y="60" width="50" height="10" fill="#8fb4d9"/><rect x="0" y="72" width="50" height="10" fill="#b8b8c4"/><rect x="0" y="84" width="50" height="10" fill="#d98f4e"/></g><path d="M85 17 C40 17 40 100 82 100 M135 17 C180 17 180 100 138 100" stroke="#c8961e" stroke-width="3" fill="none"/><g fill="#ffcf5a" stroke="#c8961e"><path d="M110 108 l-6 12 h6 l-6 12 l14 -16 h-7 l6 -8 z"/></g><text x="110" y="12" font-size="9" text-anchor="middle" fill="#6b6392">zinc · copper · salty cloth · repeat!</text></svg>`,
+    story:[
+      "Alessandro Volta (1745–1827) was born in Como, right beside the lake. In 1800 he stacked discs of <b>zinc</b> and <b>copper</b> separated by cloth soaked in salty water — and discovered that this 'voltaic pile' pushed a steady electric current through a wire. It was the world's <b>first true battery</b>, and it amazed Europe: Napoleon himself summoned Volta to demonstrate it.",
+      "Every battery in your torch, phone or game controller is a great-great-grandchild of Volta's pile. Science honoured him by naming the unit of electrical 'push' after him: the <b>volt</b>. In Como you can visit the <b>Tempio Voltiano</b>, a lakeside temple-museum holding his original instruments."
+    ],
+    look:"Check any battery at home or in your bag: the 1.5V or 3.7V printed on it is Volta's name, hiding in plain sight."},
+  duomo:{ title:"Milan's Duomo — a Gothic giant", em:"⛪",
+    triggers:["Duomo","Gothic","Madonnina"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><g stroke="#b78" fill="#fff0ea" stroke-width="2"><path d="M30 120 L30 70 L45 55 L60 70 L60 120 Z"/><path d="M160 120 L160 70 L175 55 L190 70 L190 120 Z"/><path d="M60 120 L60 55 L85 32 L110 20 L135 32 L160 55 L160 120 Z"/></g><g stroke="#b78" stroke-width="2"><line x1="45" y1="55" x2="45" y2="30"/><line x1="75" y1="42" x2="75" y2="18"/><line x1="110" y1="20" x2="110" y2="2"/><line x1="145" y1="42" x2="145" y2="18"/><line x1="175" y1="55" x2="175" y2="30"/></g><g fill="#c8961e"><circle cx="45" cy="28" r="2"/><circle cx="75" cy="16" r="2"/><circle cx="145" cy="16" r="2"/><circle cx="175" cy="28" r="2"/></g><circle cx="110" cy="1" r="4" fill="#ffcf5a" stroke="#c8961e"/><path d="M95 120 L95 85 Q110 70 125 85 L125 120 Z" fill="#fff" stroke="#b78" stroke-width="2"/><text x="110" y="128" font-size="9" text-anchor="middle" fill="#6b6392">135 spires — the golden Madonnina on the tallest</text></svg>`,
+    story:[
+      "Milan's cathedral is one of the largest churches on Earth and a masterpiece of <b>Gothic</b> architecture — the medieval style of pointed arches, soaring height and forests of pinnacles. Begun in <b>1386</b>, it took nearly <b>600 years</b> to finish. Its special pink-white <b>Candoglia marble</b> was floated into the city on canals called the <b>Navigli</b>, dug partly with Leonardo da Vinci's engineering help.",
+      "The roof bristles with about <b>135 spires</b> and thousands of statues. On the tallest spire, 108 m up, stands the golden <b>Madonnina</b> — and by old tradition no Milan building was allowed to rise above her. Look too for <b>flying buttresses</b>, the stone 'arms' that lean against the walls and carry the roof's massive weight safely to the ground."
+    ],
+    look:"On the rooftop with Mommy: count spires, find a gargoyle spitting rainwater, and spot the Alps on the horizon if the sky is clear."},
+  michelangelo:{ title:"Michelangelo", em:"🗿",
+    triggers:["Michelangelo"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><rect x="60" y="30" width="100" height="90" rx="6" fill="#e9e6ef" stroke="#6b6392" stroke-width="2"/><path d="M85 120 Q88 80 105 70 Q118 62 116 45 Q114 30 100 32 Q88 34 90 48" fill="none" stroke="#2a2350" stroke-width="3" stroke-linecap="round"/><g transform="rotate(40 175 40)"><rect x="168" y="15" width="9" height="45" rx="2" fill="#c8961e"/><path d="M168 60 l9 0 l-4 12 z" fill="#8a8a98"/></g><text x="110" y="18" font-size="10" text-anchor="middle" fill="#6b6392" font-style="italic">"The statue is already inside the marble…"</text></svg>`,
+    story:[
+      "Michelangelo Buonarroti (1475–1564) was the Renaissance's superstar sculptor and painter — creator of the giant <b>David</b> in Florence and the painted ceiling of the <b>Sistine Chapel</b> in Rome, which he spent four years painting while standing on scaffolding with his neck bent back. He said he didn't 'create' statues at all: the figure was already inside the marble, and he simply <b>set it free</b>.",
+      "Milan's Sforza Castle guards something moving: the <b>Rondanini Pietà</b>, the sculpture he was still carving <b>six days before he died</b> at nearly 89. It is rough and unfinished — and that is exactly why experts treasure it: you can see the master's chisel-strokes frozen mid-thought."
+    ],
+    look:"At the castle, stand close to the Rondanini Pietà and find the places where the chisel marks are still visible in the marble."},
+  galleria:{ title:"The Galleria & a brand-new Italy", em:"🐂",
+    triggers:["Galleria","Victor Emmanuel II"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><path d="M20 120 L20 60 Q110 -25 200 60 L200 120" fill="none" stroke="#6b6392" stroke-width="3"/><path d="M35 120 L35 66 Q110 -8 185 66 L185 120" fill="none" stroke="#9bb" stroke-width="2"/><g stroke="#9bb" stroke-width="1.5"><line x1="110" y1="8" x2="110" y2="52"/><line x1="65" y1="28" x2="78" y2="62"/><line x1="155" y1="28" x2="142" y2="62"/></g><circle cx="110" cy="95" r="22" fill="#fff7e3" stroke="#c8961e" stroke-width="3"/><g transform="translate(110,95)"><path d="M-8 -3 Q0 -12 8 -3 Q10 4 0 9 Q-10 4 -8 -3 Z" fill="#2a2350"/><path d="M-8 -5 q-5 -6 -2 -9 M8 -5 q5 -6 2 -9" stroke="#2a2350" stroke-width="2" fill="none"/></g><text x="110" y="127" font-size="9" text-anchor="middle" fill="#6b6392">iron & glass roof · the lucky bull of Turin</text></svg>`,
+    story:[
+      "The Galleria Vittorio Emanuele II opened in 1877 and is named after the first king of a <b>united Italy</b> — before 1861, Italy was a patchwork of separate kingdoms and city-states! Its enormous roof of <b>iron and glass</b> showed off the newest engineering of the <b>Industrial Revolution</b>. Sadly its architect, Giuseppe Mengoni, fell from the scaffolding days before the grand opening.",
+      "The floor mosaics show the coats of arms of Italian cities and symbols of <b>four continents</b> — Europe, Asia, Africa and the Americas. The famous <b>bull</b> represents the rival city of Turin. Tradition says spinning your heel on the bull three times brings good luck; so many people have spun there that the mosaic keeps wearing out and being repaired!"
+    ],
+    look:"Find all four continent mosaics, then do the three-spin bull tradition — and check how worn the poor bull is."},
+  glacier:{ title:"Glaciers & the Alps", em:"🏔️",
+    triggers:["glacier","Glaciers","the Alps","Alps"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><path d="M0 120 L40 40 L70 85 L110 20 L150 85 L180 45 L220 120 Z" fill="#dfe8f2" stroke="#6b6392" stroke-width="2"/><path d="M40 40 L55 65 L70 85 M110 20 L96 48 L124 48 Z" fill="#fff"/><path d="M85 60 Q110 70 135 60 L128 100 Q110 112 92 100 Z" fill="#bfe0f7" stroke="#2a76c4" stroke-width="2"/><path d="M92 104 Q110 118 128 104" fill="none" stroke="#2a76c4" stroke-width="3" stroke-linecap="round"/><text x="110" y="127" font-size="9" text-anchor="middle" fill="#6b6392">a river of ice slowly grinding a U-shaped valley</text></svg>`,
+    story:[
+      "A glacier is a <b>river of ice</b> that flows — incredibly slowly, sometimes just centimetres a day. Packed snow turns to ice, and its colossal weight makes it creep downhill, dragging rocks that grind the land beneath like sandpaper. Over tens of thousands of years, Ice-Age glaciers carved the deep <b>U-shaped valleys</b> that lakes Como and Lugano now fill.",
+      "The <b>Alps</b> themselves were made even more slowly: the African tectonic plate pushing into the European plate crumpled the rock upwards, like a rug shoved against a wall — and the push continues today, lifting the peaks about a millimetre each year. That's why sea-shell fossils can be found high in Alpine rock!"
+    ],
+    look:"From any summit, trace a valley's shape with your finger: a wide 'U' means ice carved it; a sharp 'V' means a river did."},
+  renaissance:{ title:"The Renaissance", em:"🖌️",
+    triggers:["Renaissance","fresco"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><g transform="translate(35,15)"><rect x="0" y="0" width="90" height="70" rx="3" fill="#fff7e3" stroke="#c8961e" stroke-width="2"/><circle cx="30" cy="28" r="12" fill="#ffd6a8"/><path d="M18 70 Q30 45 45 70" fill="#8fb4d9"/><path d="M60 15 l18 22 M60 37 l18 -22" stroke="#e4572e" stroke-width="2"/><line x1="20" y1="70" x2="10" y2="105" stroke="#8a6" stroke-width="3"/><line x1="70" y1="70" x2="80" y2="105" stroke="#8a6" stroke-width="3"/><line x1="45" y1="70" x2="45" y2="108" stroke="#8a6" stroke-width="3"/></g><g transform="translate(150,35)"><path d="M0 20 Q0 0 25 0 Q55 0 50 25 Q48 45 25 45 Q12 45 10 34 Q22 38 24 28 Q10 30 0 20 Z" fill="#e9e6ef" stroke="#6b6392" stroke-width="2"/><circle cx="15" cy="12" r="4" fill="#e4572e"/><circle cx="30" cy="8" r="4" fill="#2a76c4"/><circle cx="42" cy="14" r="4" fill="#1a936f"/><circle cx="44" cy="27" r="4" fill="#c8961e"/></g><text x="110" y="127" font-size="9" text-anchor="middle" fill="#6b6392">the great "rebirth" of art and learning</text></svg>`,
+    story:[
+      "'Renaissance' means <b>rebirth</b>. From about 1400, Italians rediscovered the learning of ancient Greece and Rome and mixed it with bold new ideas: realistic painting with <b>perspective</b>, close study of nature and the human body, printed books, and daring architecture. Cities like Florence and Milan competed to be the most brilliant.",
+      "Art was funded by <b>patrons</b> — wealthy families, dukes and the Church — who hired geniuses such as Leonardo, Michelangelo and Raphael. One key technique was the <b>fresco</b>: painting straight onto fresh, wet plaster so the colours become part of the wall itself. The painter had to work fast, finishing each patch before it dried!"
+    ],
+    look:"In any church you visit, look for frescoes and find the 'giornata' seams — faint lines showing how much wet plaster the artist could paint in one day."},
+  zayed:{ title:"Sheikh Zayed & the birth of the UAE", em:"🇦🇪",
+    triggers:["Sheikh Zayed","United Arab Emirates"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><g transform="translate(25,20)"><rect x="0" y="0" width="14" height="90" fill="#d64545"/><rect x="14" y="0" width="156" height="30" fill="#1a936f"/><rect x="14" y="30" width="156" height="30" fill="#fff" stroke="#eee"/><rect x="14" y="60" width="156" height="30" fill="#2a2350"/></g><g fill="#ffcf5a" stroke="#c8961e" stroke-width="1"><circle cx="60" cy="10" r="3"/><circle cx="80" cy="7" r="3"/><circle cx="100" cy="6" r="3"/><circle cx="120" cy="7" r="3"/><circle cx="140" cy="10" r="3"/><circle cx="160" cy="14" r="3"/><circle cx="180" cy="19" r="3"/></g><text x="110" y="125" font-size="9" text-anchor="middle" fill="#6b6392">seven stars — seven emirates united in 1971</text></svg>`,
+    story:[
+      "The <b>United Arab Emirates</b> is a young country: on <b>2 December 1971</b>, seven small sheikhdoms — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Fujairah and (joining in 1972) Ras Al Khaimah — united into one nation. The leader who made it happen was <b>Sheikh Zayed bin Sultan Al Nahyan</b>, ruler of Abu Dhabi, remembered as the <b>Father of the Nation</b>.",
+      "Sheikh Zayed grew up in the desert learning falconry and Bedouin ways, then used Abu Dhabi's new oil wealth to build schools, hospitals and roads for everyone, saying a nation's true wealth is its people. The Grand Mosque and the Zayed National Museum both carry his name — and his portrait smiles from buildings across the country."
+    ],
+    look:"Count the seven emirates on any UAE map, and spot Sheikh Zayed's portrait around Abu Dhabi — he's everywhere once you start looking."},
+  falcon:{ title:"Falconry — the desert's oldest sport", em:"🦅",
+    triggers:["Falconry","falcon"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><path d="M30 85 Q70 20 115 35 Q100 45 96 60 Q130 30 175 45 Q150 55 145 72 Q170 65 195 78 Q150 105 105 95 Q70 90 30 85 Z" fill="#8a6d4a" stroke="#5d4630" stroke-width="2"/><circle cx="112" cy="42" r="3" fill="#2a2350"/><path d="M115 35 l14 -2 l-10 8 z" fill="#c8961e"/><text x="110" y="125" font-size="9" text-anchor="middle" fill="#6b6392">the peregrine — the fastest animal on Earth</text></svg>`,
+    story:[
+      "For thousands of years, <b>Bedouin</b> families trained falcons to hunt for food in the desert — a partnership so precious that falconry became the heart of Gulf culture. The falcon now appears on the UAE's <b>national emblem</b>, on passports, and even flies in special falcon 'passports' on aeroplane seats!",
+      "The peregrine falcon is the <b>fastest animal on Earth</b>: diving on prey, it can pass <b>300 km/h</b> — faster than a Formula 1 car. UNESCO lists falconry as a treasure of 'living human heritage', and Abu Dhabi even runs the world's largest <b>falcon hospital</b>."
+    ],
+    look:"At the museum, find the falcon-feather shape in the five great towers — then see a real falcon up close if you get the chance."},
+  pearl:{ title:"Pearl diving — Abu Dhabi before oil", em:"🦪",
+    triggers:["pearls","pearl"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><rect x="0" y="0" width="220" height="130" rx="10" fill="#e8f1fb"/><path d="M0 40 Q55 30 110 40 Q165 50 220 40 L220 0 L0 0 Z" fill="#bfe0f7"/><path d="M60 15 q10 -12 25 -6 l-4 8 q14 -4 18 6 l-39 0 q-4 -6 0 -8" fill="#8b5a2b"/><path d="M110 55 q-3 18 0 30" stroke="#2a2350" stroke-width="2" fill="none" stroke-dasharray="3 3"/><g transform="translate(95,90)"><path d="M0 15 Q0 0 15 0 Q30 0 30 15 Q30 26 15 28 Q0 26 0 15 Z" fill="#d9c8a8" stroke="#8a6d4a" stroke-width="2"/><path d="M2 13 Q15 4 28 13" stroke="#8a6d4a" fill="none" stroke-width="1.5"/><circle cx="15" cy="17" r="6" fill="#fff" stroke="#cfc" stroke-width="1"/></g><text x="110" y="125" font-size="9" text-anchor="middle" fill="#6b6392">divers held their breath for two minutes at a time</text></svg>`,
+    story:[
+      "Before oil was discovered, Abu Dhabi's wealth came from the sea. Every summer, fleets of wooden <b>dhow</b> boats sailed to the oyster banks, and divers — wearing nose-clips of turtle shell, with a rope tied to a deck-mate above — plunged again and again, holding their breath up to <b>two minutes</b> to gather oysters from the seabed.",
+      "A pearl forms when an oyster coats a tiny irritant with layer upon layer of shimmering <b>nacre</b> (mother-of-pearl) — nature's way of turning a nuisance into a jewel. Gulf pearls were prized from Venice to India for centuries. The trade faded in the 1930s, but you'll find pearls celebrated across Abu Dhabi — including in Yas Waterworld's story of Dana and the lost pearl."
+    ],
+    look:"At the waterpark, follow Dana's lost-pearl story on the signs — and remember every splash ride is built around a real piece of history."},
+  bedouin:{ title:"The Bedouin & desert survival", em:"⛺",
+    triggers:["Bedouin","Rub' al Khali"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><rect x="0" y="0" width="220" height="130" rx="10" fill="#1d1b3a"/><circle cx="180" cy="25" r="12" fill="#ffe9a8"/><g fill="#fff"><circle cx="30" cy="20" r="1.6"/><circle cx="60" cy="12" r="1.4"/><circle cx="95" cy="22" r="1.6"/><circle cx="130" cy="10" r="1.4"/><circle cx="155" cy="30" r="1.3"/><circle cx="45" cy="38" r="1.2"/><circle cx="115" cy="40" r="1.2"/></g><path d="M0 105 Q55 80 110 100 Q165 118 220 95 L220 130 L0 130 Z" fill="#c9a26a"/><path d="M0 112 Q70 95 140 110 Q180 118 220 108 L220 130 L0 130 Z" fill="#b58a4e"/><path d="M60 105 L85 78 L112 105 Z" fill="#5d4630" stroke="#3d2e20" stroke-width="2"/><path d="M85 78 L85 105" stroke="#3d2e20" stroke-width="2"/><text x="110" y="125" font-size="9" text-anchor="middle" fill="#d9c8a8">navigating the Empty Quarter by the stars</text></svg>`,
+    story:[
+      "The <b>Bedouin</b> are the Arabian desert's original nomads — 'bedu' means 'desert dweller'. They moved with their camels and goats between wells, lived in tents woven from goat hair, and navigated the night desert by reading the <b>stars</b>. Their code of honour meant any traveller, even a stranger, must be given three days of food and shelter.",
+      "South of Abu Dhabi stretches the <b>Rub' al Khali</b> — the 'Empty Quarter' — the largest continuous sand desert on Earth, with dunes taller than skyscrapers. Days can top 50 °C yet nights turn cold, because dry air and bare sand lose heat quickly: a huge daily <b>temperature range</b>. Bedouin coffee, poetry and falconry remain the heart of Emirati culture today."
+    ],
+    look:"On the safari, taste dates and gahwa (cardamom coffee), watch how your guide reads the dunes — and look up: the desert sky blazes with stars."},
+  islamicart:{ title:"Islamic art & calligraphy", em:"🕌",
+    triggers:["Islamic art","calligraphy","Qibla"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><g transform="translate(110,62)"><g fill="none" stroke="#c8961e" stroke-width="2.5"><polygon points="0,-46 32.5,-32.5 46,0 32.5,32.5 0,46 -32.5,32.5 -46,0 -32.5,-32.5"/><polygon points="0,-46 32.5,-32.5 46,0 32.5,32.5 0,46 -32.5,32.5 -46,0 -32.5,-32.5" transform="rotate(22.5)"/></g><g fill="none" stroke="#2a76c4" stroke-width="2"><circle r="24"/><polygon points="0,-24 17,-17 24,0 17,17 0,24 -17,17 -24,0 -17,-17" fill="#e8f1fb"/></g><circle r="7" fill="#c8961e"/></g><text x="110" y="126" font-size="9" text-anchor="middle" fill="#6b6392">endless geometric stars — mathematics made beautiful</text></svg>`,
+    story:[
+      "Traditional <b>Islamic art</b> usually avoids picturing people or animals in holy places. Instead, artists perfected three glories: <b>geometry</b> (endless interlocking stars and polygons), <b>arabesques</b> (flowing plant patterns), and <b>calligraphy</b> — turning the Arabic words of the Qur'an into breathtaking decoration. The repeating, never-ending patterns are meant to hint at infinity.",
+      "In every mosque, a niche called the <b>mihrab</b> marks the <b>qibla</b> — the direction of Mecca, which all Muslims face in prayer. At the Grand Mosque, look down as well as up: the prayer hall's flowered carpet is the largest hand-knotted carpet in the world, made by around 1,200 weavers."
+    ],
+    look:"Find one star pattern at the mosque and try to trace a single line with your eyes — in true Islamic geometry, it loops forever without ending."}
+};
+
+/* ============ GAME DATA (correct answer FIRST; shuffled on screen) ============ */
+const DATA = [
+  { key:"lugano", flag:"SWITZERLAND", title:"⛰️ Lugano",
+    intro:"A sunny city in Italian-speaking Switzerland, cradled by a glacial lake and steep green mountains.",
+    activities:[
+      { id:"lu_funi", em:"🚡", title:"Ride the funicular up Monte San Salvatore",
+        qs:[
+          {q:"Lugano lies in Ticino — special among Switzerland's 26 cantons because it is the only one whose sole official language is…",o:["Italian","German","Romansh"]},
+          {q:"A funicular has two cars joined by one cable over a pulley. The descending car helps haul the other up, which mainly saves…",o:["Energy — the cars counterbalance each other","Water","Passengers' tickets"]},
+          {q:"The snowy Alps you see from the summit were slowly pushed up when two of Earth's tectonic plates…",o:["Collided (Africa pressing into Europe)","Drifted far apart","Melted into lava"]},
+          {q:"Lake Lugano fills a deep valley that was carved long ago by a slow-moving river of ice — a glacier called what kind of shape does it leave?",o:["A wide U-shaped valley","A perfect circle","A zig-zag staircase"]},
+          {q:"As the funicular climbs, the air cools. On average, temperature falls by about how much for every 1,000 m of height?",o:["About 6–7 °C","About 40 °C","It gets warmer, not cooler"]}
+        ]},
+      { id:"lu_como", em:"⛵", title:"Day trip & boat ride on Lake Como",
+        qs:[
+          {q:"Como was the home of Alessandro Volta, who built the first true battery. Scientists named which unit after him?",o:["The volt (of electricity)","The metre (of length)","The litre (of liquid)"]},
+          {q:"For centuries Como has been Italy's capital of one luxury cloth, spun by caterpillar cocoons. It is…",o:["Silk","Denim","Wool"]},
+          {q:"Lake Como is one of Europe's deepest lakes — so deep that its bottom actually lies…",o:["Below sea level","Higher than the mountain tops","On dry sand"]},
+          {q:"Its upside-down 'Y' shape was gouged out by Glaciers. The town of Bellagio sits exactly where…",o:["The three branches meet","The lake meets the sea","A volcano erupts"]},
+          {q:"Lakeside villas grow palms and camellias that shouldn't survive this far north. The deep water gives the shore a mild local…",o:["Microclimate","Earthquake","Sandstorm"]}
+        ]},
+      { id:"lu_ciani", em:"🌳", title:"Explore Parco Ciani by the lake",
+        qs:[
+          {q:"The park's great trees make their own food from sunlight, water and carbon dioxide. This process is called…",o:["Photosynthesis","Digestion","Evaporation"]},
+          {q:"Leaves look green because they are packed with a sunlight-trapping pigment called…",o:["Chlorophyll","Chlorine","Charcoal"]},
+          {q:"As they make food, trees release a gas that people and animals must breathe to live:",o:["Oxygen","Helium","Carbon dioxide"]},
+          {q:"A bee that carries pollen from flower to flower, helping plants make seeds, is acting as a…",o:["Pollinator","Predator","Parasite"]},
+          {q:"Animals active by day and asleep at night (like ducks and people) are described as…",o:["Diurnal","Nocturnal","Extinct"]}
+        ]},
+      { id:"lu_bre", em:"🚠", title:"Cable car up Monte Brè",
+        qs:[
+          {q:"Monte Brè is one of Switzerland's sunniest spots partly because its slopes mostly face which direction?",o:["South","North","Straight down"]},
+          {q:"Your ears 'pop' in the fast-rising cable car because the outside air pressure changes faster than the pressure inside your…",o:["Ears","Feet","Hair"]},
+          {q:"Seeing the same lake from Monte Brè and Monte San Salvatore shows that what you observe depends on your position, or…",o:["Point of view (perspective)","Shoe size","The day of the week"]},
+          {q:"A cable car hangs from steel ropes under huge tension. Steel is chosen because, for its weight, it is remarkably…",o:["Strong","Soft","Stretchy like elastic"]},
+          {q:"Brè is known as an artists' village. Pictures painted straight onto its walls (dry, unlike frescoes) are called…",o:["Murals","Sculptures","Photographs"]}
+        ]},
+      { id:"lu_old", em:"⛪", title:"Old town & Renaissance art",
+        qs:[
+          {q:"Lugano's churches hold Renaissance frescoes. The word 'Renaissance' means…",o:["Rebirth (of art and learning)","Goodbye","Mountain"]},
+          {q:"A fresco is painted onto fresh, wet plaster — which forces the artist to work…",o:["Quickly, before the plaster dries","Only after midnight","Over ten years on one patch"]},
+          {q:"Lugano's most famous fresco was painted by Bernardino Luini, an artist strongly influenced by which Milanese genius? Leonardo da Vinci, of course — but what was Luini's huge Lugano fresco about?",o:["The Passion (crucifixion) of Christ","A football match","A spaceship launch"]},
+          {q:"Renaissance artists were usually paid by rich families or the Church. Someone who funds an artist is called a…",o:["Patron","Tourist","Referee"]},
+          {q:"The large round stained-glass window often set above a cathedral's main door is a…",o:["Rose window","Porthole","Skylight"]}
+        ]}
+    ]},
+  { key:"milan", flag:"ITALY", title:"🏰 Milan",
+    intro:"Our last day in Italy — a proud city of Gothic spires, Renaissance art and grand engineering.",
+    activities:[
+      { id:"mi_duomo", em:"👑", title:"Climb to the top of the Duomo with Mommy",
+        qs:[
+          {q:"Milan's cathedral is built in the pointed-arch, spire-covered style of medieval Europe known as…",o:["Gothic","Modern glass","Ancient Egyptian"]},
+          {q:"Its pink-white marble came from the Candoglia quarry and was floated to the city along man-made waterways called the…",o:["Navigli (canals)","Motorways","Railway tunnels"]},
+          {q:"The arched stone 'arms' outside that lean on the walls to support the heavy roof are called…",o:["Flying buttresses","Trampolines","Chimneys"]},
+          {q:"It took nearly six centuries to complete. Which span of years is right?",o:["About 1386 to 1965","About 2000 to 2005","About 200 BC to 100 BC"]},
+          {q:"The golden Madonnina crowns the tallest spire. By old tradition, no building in Milan was allowed to be built…",o:["Taller than her","Wider than the square","Out of brick"]}
+        ]},
+      { id:"mi_castle", em:"🏰", title:"Explore the Sforza Castle",
+        qs:[
+          {q:"The castle holds the Rondanini Pietà — the final, unfinished sculpture by which Renaissance master?",o:["Michelangelo","Vincent van Gogh","Claude Monet"]},
+          {q:"Leonardo da Vinci decorated a room here (the Sala delle Asse) with painting of interwoven…",o:["Trees and branches","Racing cars","Footballers"]},
+          {q:"The castle was the palace of the Sforza family, who ruled Milan as its…",o:["Dukes","Pharaohs","Pirates"]},
+          {q:"Renaissance rulers competed to hire the finest artists to show off their power. This support of the arts is called…",o:["Patronage","Gardening","Recycling"]},
+          {q:"The gap-toothed stone blocks along the top of a castle wall, which sheltered archers, are called…",o:["Merlons (crenellations)","Doorbells","Fountains"]}
+        ]},
+      { id:"mi_leo", em:"⚙️", title:"Leonardo da Vinci Science & Technology Museum",
+        qs:[
+          {q:"Leonardo mastered art, science, engineering and music. A person skilled across many very different fields is a…",o:["Polymath","Referee","Tourist"]},
+          {q:"Leonardo filled notebooks writing right-to-left in mirror script. Historians think the main reason was that he was…",o:["Left-handed (so it smudged less)","Unable to spell","Writing in Chinese"]},
+          {q:"His famous study of a man inside a circle and square, exploring ideal body proportions, is the…",o:["Vitruvian Man","Mona Lisa","Thinking Man"]},
+          {q:"Designing machines by copying nature — as Leonardo did by studying birds — is today called…",o:["Biomimicry","Photography","Astronomy"]},
+          {q:"Leonardo's spinning 'aerial screw', meant to lift into the air, most resembles which modern machine?",o:["A helicopter","A submarine","A bicycle"]}
+        ]},
+      { id:"mi_gall", em:"🐂", title:"The Galleria & the mosaic bull",
+        qs:[
+          {q:"The Galleria honours Victor Emmanuel II, who in 1861 became the first king of a newly united…",o:["Italy","Egypt","Brazil"]},
+          {q:"Its soaring iron-and-glass roof shows off the engineering of which 19th-century age?",o:["The Industrial Revolution","The Stone Age","The Space Age"]},
+          {q:"Floor mosaics show symbols of four continents: Europe, Asia, Africa and…",o:["The Americas","Antarctica","Atlantis"]},
+          {q:"You spin your heel on the mosaic bull for luck. The bull is the emblem of which rival Italian city?",o:["Turin","Paris","Cairo"]},
+          {q:"The Galleria links the Duomo to a world-famous opera house where many of Verdi's works premiered, called…",o:["La Scala","The Colosseum","Big Ben"]}
+        ]},
+      { id:"mi_aqua", em:"🐠", title:"Milan Aquarium (Acquario Civico)",
+        qs:[
+          {q:"The aquarium's graceful building was made for the 1906 Milan World's Fair in a flowery, nature-inspired style called Art Nouveau — known in Italy as…",o:["Liberty","Brutalism","Gothic"]},
+          {q:"Fish take oxygen from water using feathery organs on the sides of the head, the…",o:["Gills","Lungs","Antennae"]},
+          {q:"Where a freshwater river meets the salty sea, the mixture of the two is called…",o:["Brackish water","Boiling water","Frozen water"]},
+          {q:"Many fish blend into their surroundings so predators can't spot them. This hiding trick is called…",o:["Camouflage","Migration","Hibernation"]},
+          {q:"Tiny plants are eaten by small creatures, which are eaten by bigger fish. This 'who-eats-whom' order is a…",o:["Food chain","Traffic jam","Water cycle"]}
+        ]}
+    ]},
+  { key:"abu", flag:"UAE", title:"🕌 Abu Dhabi",
+    intro:"Capital of the United Arab Emirates: a modern desert city rich in Arabian heritage, art and science.",
+    activities:[
+      { id:"ab_mosque", em:"🕌", title:"Sheikh Zayed Grand Mosque",
+        qs:[
+          {q:"The mosque honours Sheikh Zayed bin Sultan Al Nahyan, remembered as the founding father and first President of the…",o:["United Arab Emirates","United States","United Kingdom"]},
+          {q:"Its walls show flowers and geometric patterns but never people or animals, because traditional Islamic art avoids picturing…",o:["Living beings","The colour blue","The number seven"]},
+          {q:"Inside, a niche in the wall marks the direction all worshippers face to pray — towards Mecca. This direction is the…",o:["Qibla","Equator","North Pole"]},
+          {q:"The prayer hall holds a Guinness World Record for the largest hand-knotted example on Earth of a…",o:["Carpet","Trampoline","Television"]},
+          {q:"The tall slender towers of a mosque, from which the call to prayer is traditionally given, are the…",o:["Minarets","Chimneys","Lighthouses"]}
+        ]},
+      { id:"ab_museum", em:"🏛️", title:"Zayed National Museum — story of the Middle East",
+        qs:[
+          {q:"This brand-new museum on Saadiyat Island is named after Sheikh Zayed. Its five soaring steel towers are shaped like the wing feathers of a…",o:["Falcon","Penguin","Dragonfly"]},
+          {q:"For centuries Bedouin trained falcons to help them do what in the desert?",o:["Hunt for food","Deliver letters","Guard swimming pools"]},
+          {q:"The galleries trace this region's human story back an astonishing…",o:["300,000 years","30 years","300 years"]},
+          {q:"The museum displays a full-size reconstruction of a Bronze Age 'Magan boat' that really sailed. Following ancient designs, its hull is built of…",o:["Reeds bound with rope","Steel plates","Plastic bottles"]},
+          {q:"Its feather-towers also work like chimneys: sun heats them, warm air rises and escapes, pulling cooler air through below — an ancient Gulf trick for…",o:["Cooling buildings without electricity","Making music","Attracting rain"]}
+        ]},
+      { id:"ab_louvre", em:"🎨", title:"Louvre Abu Dhabi",
+        qs:[
+          {q:"Louvre Abu Dhabi is a 'universal museum', which means it displays…",o:["Art from many cultures and eras side by side","Only art from the UAE","Only paintings of cars"]},
+          {q:"Its huge dome sprinkles sunlight through thousands of gaps — a 'rain of light'. The architect said this copies light passing through the leaves of a…",o:["Date palm (in an oasis)","Snowy pine forest","Field of sunflowers"]},
+          {q:"The museum may use the world-famous name 'Louvre' thanks to a special agreement with which country?",o:["France","Japan","Australia"]},
+          {q:"The dome looks like it floats, yet it weighs about the same as the Eiffel Tower — roughly…",o:["7,000+ tonnes","7 kilograms","As light as a balloon"]},
+          {q:"Museums keep their air cool and dry mainly to stop the artworks from…",o:["Decaying (being damaged)","Getting bored","Floating away"]}
+        ]},
+      { id:"ab_water", em:"💦", title:"Yas Waterworld — splash all day!",
+        qs:[
+          {q:"The whole park tells the story of Dana, a young Emirati girl on a quest to find a legendary lost…",o:["Pearl","Umbrella","Football"]},
+          {q:"That story is real history: before oil, Abu Dhabi families made their living diving for pearls, which grow inside…",o:["Oysters","Coconuts","Volcanoes"]},
+          {q:"It's easier to float in the salty sea than in a pool, because salt water is…",o:["Denser than fresh water","Much colder","Full of bubbles"]},
+          {q:"The higher a slide's start, the faster you finish: stored 'height energy' turns into movement energy. Scientists call the stored kind…",o:["Potential energy","Sound energy","Magnetic energy"]},
+          {q:"Watch the wave pool: the wave travels right across, but each drop of water mostly moves…",o:["Up and down in place","All the way to shore with the wave","Backwards only"]}
+        ]},
+      { id:"ab_warner", em:"🦸", title:"Warner Bros World — indoor theme park",
+        qs:[
+          {q:"Warner Bros World is built entirely indoors mainly because Abu Dhabi's summer heat can reach about…",o:["45 °C or more","10 °C","0 °C"]},
+          {q:"When it opened in 2018, it was the world's largest example of an…",o:["Indoor theme park","Ice rink","Underwater zoo"]},
+          {q:"In the Gotham City land you walk into the shadowy home city of which caped superhero?",o:["Batman","Peter Pan","Hercules"]},
+          {q:"Bedrock land recreates the Flintstones' town — a cartoon comedy imagining modern family life in the…",o:["Stone Age","Space Age","Ice-cream Age"]},
+          {q:"Cartoons trick your eyes: flashing many still drawings very quickly makes the pictures seem to…",o:["Move","Smell","Sing"]}
+        ]},
+      { id:"ab_desert", em:"🐫", title:"Desert safari: dunes & Bedouin heritage",
+        qs:[
+          {q:"The vast sand sea stretching south of Abu Dhabi is the world's largest continuous sand desert, the…",o:["Rub' al Khali (Empty Quarter)","Amazon Rainforest","Sahara-on-Sea"]},
+          {q:"The desert's original nomadic people, who lived in woven tents and moved with their herds, are the…",o:["Bedouin","Vikings","Aztecs"]},
+          {q:"Long before maps or phones, desert travellers found their way at night by reading the patterns of the…",o:["Stars (constellations)","Traffic lights","Sea waves"]},
+          {q:"The desert bakes by day yet turns cold at night, because dry sand and clear skies lose heat fast. This big day–night gap is a large temperature…",o:["Range","Rainbow","Tide"]},
+          {q:"Camels are 'ships of the desert'. Their wide, flat feet are shaped mainly to stop them from…",o:["Sinking into the soft sand","Getting cold","Floating away"]}
+        ]}
+    ]}
+];
+
+const TIERS = [
+  {min:25, name:"Legendary Explorer of All Time", em:"👑"},
+  {min:20, name:"Greatest Explorer", em:"🏆"},
+  {min:15, name:"Experienced Explorer", em:"🎖️"},
+  {min:10, name:"Young Explorer", em:"🌟"}
+];
+const LADDER = [
+  {min:10, name:"Young", em:"🌟"},
+  {min:15, name:"Experienced", em:"🎖️"},
+  {min:20, name:"Greatest", em:"🏆"},
+  {min:25, name:"Legendary", em:"👑"}
+];
+
+const KEY = "malika_explorer_quest_v5";
+let state = { chosen:{}, correct:{}, failed:{}, wrong:{} };
+let STORAGE_OK = false;
+try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); STORAGE_OK = true; }catch(e){ STORAGE_OK = false; }
+function load(){ if(!STORAGE_OK) return; try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s){ state.chosen=s.chosen||{}; state.correct=s.correct||{}; state.failed=s.failed||{}; state.wrong=s.wrong||{}; } }catch(e){} }
+function save(){ if(!STORAGE_OK) return; try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+load();
+
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+/* ---------- build ---------- */
+let lastTier = -1;
+const game = document.getElementById("game");
+DATA.forEach(dest=>{
+  const d = document.createElement("div");
+  d.className = "dest "+dest.key;
+  d.id = "dest-"+dest.key;
+  d.innerHTML = `<h2>${dest.title} <span class="flag">${dest.flag}</span></h2><div class="intro">${dest.intro}</div>
+    <div class="tpnote">📖 Tap any <span class="tp" data-tp="como">dotted word</span> below to open its illustrated story.</div>`;
+  dest.activities.forEach(act=>{
+    const a = document.createElement("div");
+    a.className = "act"; a.dataset.act = act.id;
+    if(state.chosen[act.id]) a.classList.add("chosen");
+    let qhtml = `<div class="qhint">🔎 Five challenges — read carefully, tap dotted words to research, and earn a point for each one right!</div>`;
+    act.qs.forEach((qq,qi)=>{
+      const qid = act.id+"_"+qi;
+      const isC = !!state.correct[qid];
+      const isF = !!state.failed[qid];
+      const wrongTxt = state.wrong[qid];
+      const opts = shuffle(qq.o.map((op,oi)=>({txt:op, correct:oi===0})));
+      const optHtml = opts.map(o=>{
+        const wasWrong = wrongTxt && o.txt===wrongTxt;
+        const disabled = isC || isF || wasWrong;
+        let cls = "opt";
+        if(isC && o.correct) cls += " right";
+        else if(wasWrong) cls += " wrong";
+        else if(isF) cls += " locked";
+        return `<button class="${cls}" data-q="${qid}" data-correct="${o.correct?1:0}" ${disabled?'disabled':''}>${o.txt}</button>`;
+      }).join("");
+      let msg="", mcls="qmsg";
+      if(isC){ msg="✓ Correct! +1 point"; mcls="qmsg ok"; }
+      else if(isF){ msg="❌ Out of tries — the answer stays secret. Reset the game to try this one again."; mcls="qmsg bad"; }
+      else if(wrongTxt){ msg="⚠️ One wrong already — this is your LAST try. Look carefully!"; mcls="qmsg warn"; }
+      qhtml += `<div class="q${isC?' correct':''}${isF?' failed':''}" id="q_${qid}">
+          <div class="qt"><span class="num">Q${qi+1}.</span> ${qq.q}</div>
+          <div class="opts">${optHtml}</div>
+          <div class="${mcls}">${msg}</div>
+        </div>`;
+    });
+    a.innerHTML = `<div class="act-head">
+        <span class="act-em">${act.em}</span>
+        <span class="act-title">${act.title}</span>
+        <button class="choose" data-choose="${act.id}">${state.chosen[act.id]?'✓ Chosen':'Choose this'}</button>
+      </div>
+      <div class="quiz">${qhtml}</div>`;
+    d.appendChild(a);
+  });
+  game.appendChild(d);
+});
+
+/* ---------- linkify topics (question text, titles, intros only) ---------- */
+const TRIGS = [];
+Object.entries(TOPICS).forEach(([id,t])=>t.triggers.forEach(tr=>TRIGS.push({tr, id})));
+TRIGS.sort((a,b)=>b.tr.length-a.tr.length);
+function linkifyEl(el){
+  const used = new Set();
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    if(node.parentElement.closest(".tp")) return;
+    let text = node.nodeValue, out=[], guard=0;
+    while(text.length && guard++<20){
+      let best=null;
+      for(const {tr,id} of TRIGS){
+        if(used.has(id)) continue;
+        const i = text.toLowerCase().indexOf(tr.toLowerCase());
+        if(i>=0 && (best===null || i<best.i)) best={i, len:tr.length, id};
+      }
+      if(!best){ out.push(document.createTextNode(text)); break; }
+      if(best.i>0) out.push(document.createTextNode(text.slice(0,best.i)));
+      const span=document.createElement("span");
+      span.className="tp"; span.dataset.tp=best.id;
+      span.textContent=text.slice(best.i,best.i+best.len);
+      out.push(span); used.add(best.id);
+      text = text.slice(best.i+best.len);
+      if(!text.length) break;
+    }
+    if(out.length){ const f=document.createDocumentFragment(); out.forEach(n=>f.appendChild(n)); node.parentNode.replaceChild(f,node); }
+  });
+}
+const comoAnchor = document.querySelector('[data-act="lu_como"]');
+if(comoAnchor) comoAnchor.id = "dest-como";
+
+/* ---------- ENCYCLOPEDIA ---------- */
+const ENCY = `
+<div class="e-card ch">
+  <h3>🇨🇭 Switzerland <span class="e-tag">Country</span></h3>
+  <div class="e-quick"><span>👥 ~8.8 million people</span><span>🗣️ 4 national languages</span><span>💠 26 cantons</span><span>🏔️ Capital region: Bern</span></div>
+  <h4>The story</h4>
+  <p>Switzerland began in 1291, when three little mountain communities swore an oath to defend each other — and grew, canton by canton, into today's federation of 26. Squeezed between giant neighbours, it chose a remarkable path: <b>neutrality</b>. Switzerland has not fought in a foreign war since 1815, which is why organisations like the Red Cross (born in Geneva, its flag a reversed Swiss flag!) call it home.</p>
+  <h4>Culture &amp; people</h4>
+  <p>The Swiss speak <b>four</b> national languages — German, French, Italian and tiny ancient Romansh — often switching between them like magic. They vote directly on new laws several times a year, are famously punctual (like their watches), and adore mountains: hiking paths are signposted across the whole country. And yes — they really do eat more chocolate per person than any other nation on Earth.</p>
+  <h4>Exciting facts</h4>
+  <ul>
+    <li>The World Wide Web was invented in Switzerland, at the CERN physics laboratory near Geneva in 1989.</li>
+    <li>There are enough nuclear bunkers to shelter the entire Swiss population.</li>
+    <li>Swiss trains are so punctual that a delay of three minutes counts as officially 'late'.</li>
+  </ul>
+  <div class="wow">🤯 <b>Did you know?</b> In Switzerland it is <b>illegal to keep just one guinea pig</b> — they are social animals, so the law says they must have a friend!</div>
+</div>
+
+<div class="e-card ch">
+  <h3>⛰️ Lugano <span class="e-tag">City · Switzerland</span></h3>
+  <div class="e-quick"><span>👥 ~63,000 people</span><span>🗣️ Italian</span><span>🌡️ Mildest big Swiss city</span><span>🚡 2 mountain railways</span></div>
+  <h4>The story</h4>
+  <p>Lugano grew from a medieval market town on the lake road between Milan and the Alps. Fought over for centuries by Milanese dukes and Swiss confederates, it joined Switzerland for good in 1803, when Ticino became a canton. Today it is Switzerland's largest <b>Italian-speaking</b> city and its third-biggest financial centre after Zürich and Geneva.</p>
+  <h4>Culture &amp; people</h4>
+  <p>Luganese life is a delicious mix: Swiss order with Italian warmth. People take the evening <i>passeggiata</i> stroll along the lake, eat polenta and gelato, and hop up mountains by funicular the way others catch a bus. The lakeside Parco Ciani is the city's green living room, and in summer open-air cinema and festivals fill the piazzas.</p>
+  <h4>Exciting facts</h4>
+  <ul>
+    <li>Monte San Salvatore's summit cross sits above a sheer 600 m drop straight to the lake.</li>
+    <li>At nearby Swissminiatur you can walk past all of Switzerland's famous buildings — rebuilt at toy size.</li>
+    <li>Lake Lugano lies in two countries: an invisible border crosses the water into Italy.</li>
+  </ul>
+  <div class="wow">🤯 <b>Did you know?</b> On Lake Lugano's shore sits <b>Campione d'Italia — a piece of Italy completely surrounded by Switzerland</b>! For years it used Swiss francs, Swiss number plates and Swiss post, while flying the Italian flag.</div>
+</div>
+
+<div class="e-card lake">
+  <h3>🌊 Lake Como <span class="e-tag">Lake · Italy</span></h3>
+  <div class="e-quick"><span>📏 46 km long</span><span>🕳️ ~410 m deep</span><span>⛵ Shaped like an upside-down Y</span><span>🏛️ Loved since Roman times</span></div>
+  <h4>The story</h4>
+  <p>Ice-Age glaciers carved this deep trench between the mountains; when they melted, one of Europe's deepest lakes was left behind — so deep its bed lies <b>below sea level</b>. Ancient Romans built holiday villas here 2,000 years ago (writer Pliny the Younger owned two), and Como town later grew rich weaving <b>silk</b> for the world's finest fashion houses.</p>
+  <h4>Culture &amp; people</h4>
+  <p>Life moves by boat: ferries zig-zag between pastel villages, and grand villas open their water-gates onto the lake. Bellagio, 'the Pearl of the Lake', perches exactly where the three arms meet. The lake has always attracted creative minds — composers Verdi and Rossini worked here, and Como-born <b>Alessandro Volta</b> gave the world the battery.</p>
+  <h4>Exciting facts</h4>
+  <ul>
+    <li>A funicular has linked Como town to the balcony-village of Brunate since 1894.</li>
+    <li>The lake's microclimate lets palm trees and lemon groves grow within sight of snowy Alps.</li>
+    <li>Seaplanes take off and land on the water — Como hosts one of the world's oldest seaplane schools.</li>
+  </ul>
+  <div class="wow">🤯 <b>Did you know?</b> Villa del Balbianello on Lake Como is a movie star: it appears in <b>Star Wars</b> (Padmé and Anakin's secret wedding!) <b>and</b> in James Bond's <i>Casino Royale</i>.</div>
+</div>
+
+<div class="e-card it">
+  <h3>🇮🇹 Italy <span class="e-tag">Country</span></h3>
+  <div class="e-quick"><span>👥 ~59 million people</span><span>🗣️ Italian</span><span>💶 Euro</span><span>🏛️ Capital: Rome</span></div>
+  <h4>The story</h4>
+  <p>Italy's boot-shaped peninsula was the heart of the <b>Roman Empire</b>, whose roads, laws and language still shape Europe. After Rome fell, Italy split into rival city-states — Venice, Florence, Milan — whose competition sparked the <b>Renaissance</b>. Amazingly, Italy only became one united country in <b>1861</b>, under King Victor Emmanuel II; it is younger as a nation than the United States!</p>
+  <h4>Culture &amp; people</h4>
+  <p>Italians perfected the art of living well: food is sacred (every region has its own pasta shape), families gather for long Sunday lunches, and the evening stroll is a national ritual. Italy has produced Leonardo, Michelangelo, Galileo and Ferrari — and Italians speak with their hands so expressively that the gestures almost form a second language.</p>
+  <h4>Exciting facts</h4>
+  <ul>
+    <li>Italy has more UNESCO World Heritage Sites than any other country — around 60.</li>
+    <li>It hosts Europe's three most famous active volcanoes: Etna, Vesuvius and Stromboli.</li>
+    <li>Pizza Margherita was invented in 1889 for Queen Margherita — its tomato, mozzarella and basil are the red, white and green of the flag.</li>
+  </ul>
+  <div class="wow">🤯 <b>Did you know?</b> There are <b>two whole countries hidden inside Italy</b>: tiny San Marino and the Vatican City — the smallest country on Earth, just 44 hectares!</div>
+</div>
+
+<div class="e-card it">
+  <h3>🏰 Milan <span class="e-tag">City · Italy</span></h3>
+  <div class="e-quick"><span>👥 ~1.4 million people</span><span>👗 World fashion capital</span><span>⚽ AC Milan &amp; Inter</span><span>🎭 La Scala opera house</span></div>
+  <h4>The story</h4>
+  <p>Founded by Celts and conquered by Romans (who called it <i>Mediolanum</i>, 'the middle of the plain'), Milan was even capital of the Roman Empire for a century. Medieval dukes — the Viscontis and Sforzas — made it rich and hired Leonardo da Vinci; later it led Italy's Industrial Revolution. Its symbol is the <b>Duomo</b>, the Gothic mountain of marble that took 600 years to finish.</p>
+  <h4>Culture &amp; people</h4>
+  <p>Milan runs on creativity and style: it hosts the world's top fashion weeks and design fairs, and Milanese dress sharply just to buy bread. Football splits the city into red-and-black (AC Milan) and blue-and-black (Inter) — both share the same stadium! The city also gave the world panettone, the domed Christmas cake, and the beloved evening <i>aperitivo</i>.</p>
+  <h4>Exciting facts</h4>
+  <ul>
+    <li>Leonardo painted <i>The Last Supper</i> on a Milan monastery wall — visits are limited to 15 minutes to protect it.</li>
+    <li>High above the Duomo's altar a tiny red light marks a relic said to be a nail from Jesus's cross, brought down once a year.</li>
+    <li>The Galleria's floor mosaics celebrate four continents — and the lucky Turin bull gets a hole worn in it from all the spinning heels.</li>
+  </ul>
+  <div class="wow">🤯 <b>Did you know?</b> By tradition, nothing in Milan may stand taller than the golden <b>Madonnina</b> — so when skyscrapers finally overtook her, each one placed a <b>replica of the Madonnina on its own roof</b>, keeping her the highest point in the city!</div>
+</div>
+
+<div class="e-card ae">
+  <h3>🇦🇪 United Arab Emirates <span class="e-tag">Country</span></h3>
+  <div class="e-quick"><span>👥 ~10 million people</span><span>🗣️ Arabic (English everywhere)</span><span>💵 Dirham</span><span>🌟 7 emirates · born 1971</span></div>
+  <h4>The story</h4>
+  <p>For centuries this coast lived from <b>pearl diving</b>, fishing and desert trade, its people mastering camels, falcons and the stars. Everything changed when oil was found in 1958. On <b>2 December 1971</b>, Sheikh Zayed united seven emirates into one young nation — and in barely 50 years, fishing villages became some of the most futuristic cities on Earth.</p>
+  <h4>Culture &amp; people</h4>
+  <p>Emirati culture prizes hospitality: guests are welcomed with dates and <i>gahwa</i> (cardamom coffee), and the <b>majlis</b> — a gathering to talk and take advice — remains the heart of community life. Traditional dress (white <i>kandura</i> for men, black <i>abaya</i> for women) is worn with pride beside the skyscrapers, and falconry, camel racing and poetry are still national passions.</p>
+  <h4>Exciting facts</h4>
+  <ul>
+    <li>People from about 200 nations live in the UAE — one of the most international places on Earth.</li>
+    <li>In 2021 the UAE's 'Hope' probe reached Mars — the Arab world's first interplanetary mission.</li>
+    <li>Falcons travel on planes with their own official <b>passports</b>.</li>
+  </ul>
+  <div class="wow">🤯 <b>Did you know?</b> The UAE makes its own rain! Special <b>cloud-seeding planes</b> fly into clouds and release salt crystals to squeeze extra rain from the desert sky — hundreds of missions every year.</div>
+</div>
+
+<div class="e-card ae">
+  <h3>🕌 Abu Dhabi <span class="e-tag">Capital · UAE</span></h3>
+  <div class="e-quick"><span>👥 ~1.5+ million people</span><span>🏝️ Built on an island</span><span>🏎️ Home of Ferrari World</span><span>🎨 Saadiyat museum district</span></div>
+  <h4>The story</h4>
+  <p>Legend says hunters followed a gazelle through the desert until it led them to fresh water by the sea — so they named the spot <b>Abu Dhabi</b>. A fort, Qasr Al Hosn, rose beside the well around 1761 and still stands among the skyscrapers, the city's oldest building. From that single well grew a pearl-diving town, and after oil, the gleaming capital of the UAE.</p>
+  <h4>Culture &amp; people</h4>
+  <p>Abu Dhabi is calmer and greener than its flashy neighbour Dubai — millions of planted trees line its island streets. It has poured its wealth into knowledge and beauty: the Louvre Abu Dhabi, the new Zayed National Museum and grand universities. The Corniche beach curves for kilometres along turquoise water, and mangrove forests full of flamingos grow right beside the city.</p>
+  <h4>Exciting facts</h4>
+  <ul>
+    <li>Ferrari World's Formula Rossa is the world's fastest rollercoaster — 0 to 240 km/h in under 5 seconds.</li>
+    <li>The Grand Mosque's chandeliers sparkle with millions of Swarovski crystals.</li>
+    <li>Summer pavements can top 60 °C — which is why whole theme parks are built indoors.</li>
+  </ul>
+  <div class="wow">🤯 <b>Did you know?</b> 'Abu Dhabi' means <b>'Father of the Gazelle'</b> in Arabic — the whole capital city is named after one thirsty gazelle that knew where the water was!</div>
+</div>`;
+document.getElementById("ency").innerHTML =
+  `<div class="how"><h3>📚 Explorer's Encyclopedia</h3>
+   <p style="margin:4px 0 0">Everything about the places on our journey — read up like a real explorer! Words with a dotted underline open picture-stories, and the coloured stripe shows the country. 🗺️</p></div>` + ENCY;
+
+/* ---------- tabs & jump navigation ---------- */
+function showTab(name){
+  document.querySelectorAll(".tabbtn").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  document.querySelectorAll(".qv").forEach(el=>el.style.display = name==="quest" ? "" : "none");
+  document.getElementById("ency").style.display = name==="ency" ? "" : "none";
+}
+document.querySelectorAll(".tabbtn").forEach(b=>b.addEventListener("click", ()=>showTab(b.dataset.tab)));
+document.querySelectorAll(".trail .s").forEach(s=>s.addEventListener("click", ()=>{
+  showTab("quest");
+  const el=document.getElementById("dest-"+s.dataset.jump);
+  if(el) setTimeout(()=>el.scrollIntoView({behavior:"smooth", block:"start"}), 60);
+}));
+
+document.querySelectorAll(".qt, .act-title, .intro, .e-card p, .e-card li, .e-card h3").forEach(linkifyEl);
+
+/* ---------- discover modal ---------- */
+const ovl=document.getElementById("ovl"), cardEl=document.getElementById("card");
+function openTopic(id){
+  const t=TOPICS[id]; if(!t) return;
+  cardEl.innerHTML = `<div class="chead"><span style="font-size:1.4rem">${t.em}</span><h3>${t.title}</h3><button class="cx" id="cxBtn">✕ Close</button></div>
+    <div class="art">${t.svg}</div>
+    <div class="body">${t.story.map(p=>`<p>${p}</p>`).join("")}
+      <div class="lookfor">🔎 <b>Look for it:</b> ${t.look}</div></div>`;
+  ovl.classList.add("open");
+  document.getElementById("cxBtn").onclick=()=>ovl.classList.remove("open");
+}
+ovl.addEventListener("click", e=>{ if(e.target===ovl) ovl.classList.remove("open"); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") ovl.classList.remove("open"); });
+document.addEventListener("click", e=>{
+  const tp=e.target.closest(".tp");
+  if(tp){ e.preventDefault(); e.stopPropagation(); openTopic(tp.dataset.tp); }
+}, true);
+
+/* ---------- interactions ---------- */
+game.addEventListener("click", e=>{
+  if(e.target.closest(".tp")) return;
+  const ch = e.target.closest("[data-choose]");
+  if(ch){
+    const id = ch.dataset.choose;
+    const act = ch.closest(".act");
+    if(!state.chosen[id]){ state.chosen[id]=true; act.classList.add("chosen"); ch.textContent="✓ Chosen"; }
+    else { delete state.chosen[id]; act.classList.remove("chosen"); ch.textContent="Choose this"; }
+    save(); update();
+    return;
+  }
+  const opt = e.target.closest(".opt");
+  if(opt && !opt.disabled){
+    const qid = opt.dataset.q;
+    if(state.correct[qid] || state.failed[qid]) return;
+    const qbox = document.getElementById("q_"+qid);
+    const msg = qbox.querySelector(".qmsg");
+    if(opt.dataset.correct==="1"){
+      state.correct[qid]=true; delete state.wrong[qid]; save();
+      qbox.querySelectorAll(".opt").forEach(b=>{ b.disabled=true; if(b.dataset.correct==="1") b.classList.add("right"); });
+      qbox.classList.add("correct");
+      msg.textContent="✓ Correct! +1 point"; msg.className="qmsg ok";
+      update();
+    } else if(!state.wrong[qid]){
+      state.wrong[qid]=opt.textContent.trim(); save();
+      opt.classList.add("wrong"); opt.disabled=true;
+      msg.textContent="⚠️ Not quite — this is your LAST try! Look carefully."; msg.className="qmsg warn";
+    } else {
+      state.failed[qid]=true; save();
+      opt.classList.add("wrong");
+      qbox.querySelectorAll(".opt").forEach(b=>{ b.disabled=true; if(!b.classList.contains("wrong")) b.classList.add("locked"); });
+      qbox.classList.add("failed");
+      msg.textContent="❌ Out of tries — the answer stays secret. Reset the game to try this one again."; msg.className="qmsg bad";
+    }
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  if(confirm("Start the quest again from the beginning?")){
+    state={chosen:{},correct:{},failed:{},wrong:{}}; save(); location.reload();
+  }
+});
+
+function update(){
+  const points = Object.keys(state.correct).length;
+  document.getElementById("points").textContent = points;
+  const tier = TIERS.find(t=>points>=t.min);
+  const bn = document.getElementById("badgeNow");
+  bn.innerHTML = tier ? `<span class="b">${tier.em}</span> Badge: <b>${tier.name}</b>` : `<span class="b">🎯</span> No badge yet — keep exploring!`;
+  const chips = [];
+  DATA.forEach(dest=>{
+    const has = dest.activities.some(a=>state.chosen[a.id]);
+    chips.push(`<span class="m ${has?'done':''}">${has?'✓':'○'} ${dest.title.replace(/^[^ ]+ /,'')} adventure</span>`);
+  });
+  chips.push(`<span class="m ${points>=1?'done':''}">${points>=1?'✓':'○'} Quiz passed</span>`);
+  document.getElementById("mission").innerHTML = chips.join("");
+  document.getElementById("ladder").innerHTML = LADDER.map(l=>
+    `<div class="rung ${points>=l.min?'on':''}"><span class="e">${l.em}</span>${l.name}<small>${l.min}+ pts</small></div>`).join("");
+  const tierIdx = tier ? TIERS.indexOf(tier) : -1;
+  const banner = document.getElementById("banner");
+  const allDest = DATA.every(dest=>dest.activities.some(a=>state.chosen[a.id]));
+  if(tier && tierIdx!==lastTier && lastTier!==-2){
+    banner.innerHTML = `🎉 You earned the <b>${tier.name}</b> badge! ${tier.em}` + (allDest?'':'<br><small>Tip: choose an adventure in every place to finish the quest too!</small>');
+    banner.classList.add("show");
+  }
+  lastTier = tierIdx;
+}
+window.addEventListener("DOMContentLoaded", ()=>{
+  const n = document.getElementById("storeNote"); if(!n) return;
+  if(STORAGE_OK){ n.style.background="#e4f7ec"; n.style.color="#1f9d55"; n.textContent="💾 Progress will be saved on this device."; }
+  else { n.style.background="#fff3d6"; n.style.color="#a9781a"; n.textContent="🎈 You can play right now! (To keep your score between visits, download this file and open it from your device.)"; }
+});
+lastTier = -2;
+update();
+lastTier = TIERS.findIndex(t=>Object.keys(state.correct).length>=t.min);
+</script>
+</body>
+</html>
