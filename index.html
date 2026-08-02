@@ -50,6 +50,28 @@
   .e-card li{margin-bottom:6px;font-size:.95rem;}
   .wow{background:linear-gradient(135deg,#fff3d6,#ffe4ef);border:2px dashed #f0c15a;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:.95rem;}
   .wow b{color:#a8631a;}
+  /* knowledge game */
+  .kboard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:13px 15px;margin:12px 0;box-shadow:0 4px 14px rgba(80,60,40,.08);}
+  .kbtns{display:flex;gap:8px;margin:14px 0 4px;}
+  .kbtn{flex:1;padding:11px 6px;border-radius:15px;border:2px solid var(--line);background:#fff;font-family:inherit;font-weight:bold;font-size:.98rem;cursor:pointer;color:var(--soft);transition:.15s;}
+  .kbtn.on{color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(80,60,40,.18);}
+  .kbtn[data-kc="ch"].on{background:var(--lugano);}
+  .kbtn[data-kc="it"].on{background:var(--milan);}
+  .kbtn[data-kc="ae"].on{background:var(--abu);}
+  .ksec{background:#fff;border:2px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden;}
+  .ksec-h{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:bold;font-size:1rem;}
+  .ksec-h:hover{background:#faf7f0;}
+  .ksec-h .arrow2{color:var(--soft);transition:.2s;}
+  .ksec.open .arrow2{transform:rotate(90deg);}
+  .ksec-h .score{margin-left:auto;font-size:.76rem;background:#f6f3ea;border:1.5px solid var(--line);border-radius:12px;padding:2px 9px;color:#5a5340;white-space:nowrap;}
+  .ksec-h .score.full{background:var(--okbg);border-color:#bfe6cd;color:var(--ok);}
+  .ksec-body{display:none;padding:0 14px 12px;border-top:2px dashed var(--line);}
+  .ksec.open .ksec-body{display:block;}
+  .ksec-body p{font-size:.95rem;margin:9px 0;}
+  .ksec-body ul{margin:4px 0 10px;padding-left:20px;}
+  .ksec-body li{margin-bottom:5px;font-size:.93rem;}
+  .kq-title{font-weight:bold;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;font-size:.82rem;margin:14px 0 4px;border-top:2px solid var(--line);padding-top:10px;}
+  .encyhead{font-size:1.05rem;font-weight:bold;color:var(--soft);margin:22px 2px 6px;text-transform:uppercase;letter-spacing:.05em;}
   .board{position:sticky;top:0;z-index:20;margin:16px 0;background:#fff;border:2px solid var(--line);
     border-radius:20px;padding:14px 16px;box-shadow:0 6px 18px rgba(80,60,40,.1);}
   .brow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
@@ -654,9 +676,251 @@ const ENCY = `
   </ul>
   <div class="wow">🤯 <b>Did you know?</b> 'Abu Dhabi' means <b>'Father of the Gazelle'</b> in Arabic — the whole capital city is named after one thirsty gazelle that knew where the water was!</div>
 </div>`;
+/* ---------- KNOWLEDGE GAME (country study + quizzes) ---------- */
+const KTIERS = [
+  {min:25, name:"Professor of the Planet", em:"🌍"},
+  {min:20, name:"Brainbox Champion", em:"🧠"},
+  {min:15, name:"Wise Owl", em:"🦉"},
+  {min:10, name:"Bright Bookworm", em:"📖"}
+];
+const KLADDER = [
+  {min:10, name:"Bookworm", em:"📖"},
+  {min:15, name:"Wise Owl", em:"🦉"},
+  {min:20, name:"Brainbox", em:"🧠"},
+  {min:25, name:"Professor", em:"🌍"}
+];
+const KDATA = {
+ch:{ name:"Switzerland", em:"🇨🇭", secs:[
+ { id:"hist", em:"📜", title:"History",
+   ps:["Switzerland was born in <b>1291</b>, when three little mountain communities met in a meadow and swore an oath to defend one another — the legendary start of the Confederation. More cantons joined over the centuries, until there were 26. The folk hero of those early days is <b>William Tell</b>, the crossbowman forced to shoot an apple off his own son's head.",
+       "In 1815, after the Napoleonic wars, Europe's powers agreed Switzerland should be permanently <b>neutral</b> — and it has not fought in a foreign war since. That neutrality made it the world's meeting room: the <b>Red Cross</b> was founded in Geneva in 1863 by Henry Dunant, who later received the very first Nobel Peace Prize."],
+   facts:["The Swiss flag is one of only two square national flags in the world (the other is Vatican City's).","Geneva hosts the European headquarters of the United Nations.","Henry Dunant founded the Red Cross after witnessing a terrible battle at Solferino."],
+   qs:[
+     {q:"Switzerland's story began in 1291 when three communities swore…",o:["An oath to defend each other","To build a chocolate factory","Never to ski again"]},
+     {q:"Since 1815, Switzerland's special position in world politics is being permanently…",o:["Neutral","At war","Invisible"]},
+     {q:"Which world-famous humanitarian organisation was founded in Geneva, with a flag that reverses the Swiss flag's colours?",o:["The Red Cross","The Scouts","FIFA"]}
+   ]},
+ { id:"geo", em:"🗺️", title:"Geography",
+   ps:["Switzerland is a small, landlocked country — no coastline at all — squeezed between five neighbours: France, Germany, Austria, Liechtenstein and Italy. About <b>60% of it is covered by the Alps</b>, crowned by icy giants like the Matterhorn, whose crooked pyramid is one of the most photographed mountains on Earth.",
+       "Its glaciers are the water towers of Europe: two of the continent's mightiest rivers, the <b>Rhine</b> and the <b>Rhône</b>, both begin as Swiss meltwater, flowing to the North Sea and the Mediterranean. In between lie more than <b>1,500 lakes</b> — including our Lake Lugano."],
+   facts:["The Matterhorn's shape inspired the Toblerone chocolate triangle.","Switzerland's highest railway station, Jungfraujoch, sits at 3,454 m — 'the Top of Europe'.","You are never more than 16 km from a lake anywhere in Switzerland."],
+   qs:[
+     {q:"Roughly how much of Switzerland is covered by the Alps?",o:["About 60%","About 5%","Exactly 100%"]},
+     {q:"Two great European rivers that begin in Swiss glaciers are the…",o:["Rhine and Rhône","Nile and Amazon","Thames and Seine"]},
+     {q:"Switzerland is 'landlocked', which means it has…",o:["No sea coastline","No mountains","No lakes"]}
+   ]},
+ { id:"cult", em:"🫕", title:"Culture",
+   ps:["Swiss culture blends four language regions into one calm, precise nation. It gave the world <b>fondue</b> (a bubbling pot of melted cheese for dipping bread), milk chocolate, the Swiss Army knife, and watches so accurate that 'Swiss made' became a promise. In the mountains you may still hear <b>yodelling</b> and the 4-metre-long <b>alphorn</b>.",
+       "Most remarkable is how the Swiss rule themselves: <b>direct democracy</b>. Several times a year, every citizen votes on actual laws — from school rules to cow subsidies. Each of the 26 cantons keeps its own schools, taxes and traditions, so crossing a canton border can feel like visiting a new mini-country."],
+   facts:["Swiss chocolate pioneers Daniel Peter and Henri Nestlé invented milk chocolate in 1875.","Emmental cheese's famous holes are made by bubbles of gas from friendly bacteria.","Some Swiss villages still hold open-air assemblies where citizens vote by raising hands."],
+   qs:[
+     {q:"Fondue, Switzerland's most famous dish, is a pot of…",o:["Melted cheese for dipping bread","Cold spaghetti","Chocolate-covered fish"]},
+     {q:"In Switzerland's direct democracy, ordinary citizens regularly vote on…",o:["Actual new laws","Their favourite colour","Nothing at all"]},
+     {q:"The alphorn, played in Swiss mountains, is famous for being extremely…",o:["Long (up to 4 metres)","Quiet","Square"]}
+   ]},
+ { id:"lang", em:"🗣️", title:"Language",
+   ps:["Switzerland has <b>four national languages</b>: German (spoken by about two-thirds), French, Italian — and mysterious little <b>Romansh</b>, an ancient descendant of Roman soldiers' Latin, kept alive by only about 40,000 people in remote valleys. Most Swiss switch comfortably between two or three languages.",
+       "Swiss German is so different from Germany's German that Germans often can't follow it! In Zürich you greet with '<i>Grüezi</i>', in Geneva '<i>Bonjour</i>', and in our Lugano '<i>Buongiorno</i>' — three hellos, one country. Even the trains announce stops in multiple languages as they cross invisible language borders."],
+   facts:["Romansh survives from the Latin spoken by Roman legionaries 2,000 years ago.","The language borders even have nicknames — the German–French one is called the 'Röstigraben', the 'fried-potato ditch'!","Many Swiss learn English as the easiest 'bridge' between their own four languages."],
+   qs:[
+     {q:"How many national languages does Switzerland have?",o:["Four","One","Eleven"]},
+     {q:"The rarest Swiss language, descended from ancient Roman Latin, is…",o:["Romansh","Spanish","Japanese"]},
+     {q:"In Lugano and the canton of Ticino, everyday life happens in…",o:["Italian","German","French"]}
+   ]},
+ { id:"ppl", em:"👥", title:"People",
+   ps:["About <b>8.8 million</b> people live in Switzerland — and roughly a quarter of them came from other countries, making it one of Europe's most international societies. The Swiss are famous for punctuality, recycling champions' discipline, and one of the longest life expectancies in the world.",
+       "Great minds have flourished here: <b>Albert Einstein</b> worked out his theory of relativity while working as a humble clerk in the Bern patent office; Henry Dunant won the first Nobel Peace Prize; and tennis legend <b>Roger Federer</b>, from Basel, is perhaps the most famous living Swiss."],
+   facts:["Einstein said his best ideas came while daydreaming at his patent-office desk in Bern.","Switzerland has won more Nobel Prizes per person than almost any country.","Swiss inventor George de Mestral created Velcro after studying burrs stuck to his dog's fur."],
+   qs:[
+     {q:"Albert Einstein developed his world-changing theory of relativity while working in Bern as a…",o:["Patent office clerk","Ski instructor","Chocolate taster"]},
+     {q:"Roger Federer, one of the most famous Swiss people alive, is a legend of…",o:["Tennis","Chess","Cooking"]},
+     {q:"Velcro was invented by a Swiss engineer inspired by…",o:["Sticky burrs on his dog's fur","A broken zip","Melted cheese"]}
+   ]}
+]},
+it:{ name:"Italy", em:"🇮🇹", secs:[
+ { id:"hist", em:"🏛️", title:"History",
+   ps:["Italy's story begins with the <b>Roman Empire</b>, which ruled from Britain to Egypt and gave Europe its roads, laws, aqueducts and the Latin language. When Rome fell in AD 476, the peninsula shattered into rival city-states — Venice, Florence, Milan — whose rich rivalry later ignited the <b>Renaissance</b>.",
+       "For 1,400 years 'Italy' was just a shape on the map, not a country. Unification finally came in <b>1861</b>, thanks to the daring general <b>Giuseppe Garibaldi</b> and his thousand volunteers in red shirts, with Victor Emmanuel II crowned first king. In 1946 Italians voted to send the kings away and become a republic."],
+   facts:["At its peak, one in four people on Earth lived under Roman rule.","Garibaldi's volunteer army really was recognised by their bright red shirts.","Italy as a united country is younger than the London Underground!"],
+   qs:[
+     {q:"The mighty ancient empire that spread from the city of Rome was the…",o:["Roman Empire","Viking Empire","Aztec Empire"]},
+     {q:"Italy finally became one united country in…",o:["1861","1066","1999"]},
+     {q:"Garibaldi's famous volunteer fighters were known by their…",o:["Red shirts","Golden hats","Blue boots"]}
+   ]},
+ { id:"geo", em:"🌋", title:"Geography",
+   ps:["Italy is unmistakable on any map: a tall <b>boot</b>, forever kicking the island of Sicily! The Alps seal it off in the north, while the <b>Apennine</b> mountains run like a spine down its whole length. It also contains two other countries entirely inside its borders: San Marino and the Vatican City.",
+       "Italy is Europe's volcano capital: <b>Vesuvius</b>, which buried the Roman city of Pompeii in AD 79; <b>Etna</b> on Sicily, Europe's largest active volcano; and <b>Stromboli</b>, which has been erupting almost non-stop for 2,000 years — sailors call it 'the lighthouse of the Mediterranean'. The longest river, the <b>Po</b>, waters the great northern plain below Milan."],
+   facts:["Pompeii was preserved under ash so perfectly that archaeologists found loaves of bread still in ovens.","Stromboli erupts small bursts every 10–20 minutes, day and night.","Italy's coastline stretches about 7,600 km — packed with more than 450 islands."],
+   qs:[
+     {q:"On the map, Italy is famously shaped like a…",o:["Boot","Star","Doughnut"]},
+     {q:"In AD 79, the volcano Vesuvius erupted and buried the Roman city of…",o:["Pompeii","Paris","Cairo"]},
+     {q:"Italy's longest river, flowing across the plain south of Milan, is the…",o:["Po","Nile","Amazon"]}
+   ]},
+ { id:"cult", em:"🍝", title:"Culture",
+   ps:["Italian culture conquered the world through beauty: Renaissance art, <b>opera</b> (invented in Italy around 1600 — Milan's La Scala is its holiest stage), fashion, Ferrari — and above all, food. Italy counts more than <b>300 pasta shapes</b>, each region fiercely proud of its own, and pizza Margherita wears the flag's red, white and green.",
+       "Daily life has its own rituals: the evening <i>passeggiata</i> stroll, football passion that splits whole cities, and strict coffee laws — ask for a cappuccino after lunch and watch the waiter's eyebrows rise! Meals are long, loud and sacred, because in Italy food means family."],
+   facts:["True Neapolitan pizza dough may contain only flour, water, salt and yeast — it's protected by law.","Italy invented the piano (originally 'pianoforte') around 1700.","The Venice Carnival's elaborate masks date back over 800 years."],
+   qs:[
+     {q:"The dramatic art of sung theatre, born in Italy around 1600, is called…",o:["Opera","Karate","Origami"]},
+     {q:"Pizza Margherita's tomato, mozzarella and basil were chosen to show…",o:["The colours of the Italian flag","The chef's favourite snacks","The weather forecast"]},
+     {q:"The beloved Italian evening stroll through town is called the…",o:["Passeggiata","Marathon","Siesta"]}
+   ]},
+ { id:"lang", em:"💬", title:"Language",
+   ps:["Italian is the closest living language to ancient <b>Latin</b> — when you speak it, you're echoing the Romans. It's often called the most musical language, and that's official: the world's musicians all use Italian words — <i>piano</i> (soft), <i>forte</i> (loud), <i>allegro</i> (fast), <i>crescendo</i> (growing).",
+       "Italians also famously speak with their <b>hands</b> — researchers have catalogued around 250 everyday gestures, almost a second language! And here's a surprise hiding in plain sight: the friendly greeting '<i>ciao</i>' comes from old Venetian '<i>s-ciao vostro</i>' — 'I am your servant'."],
+   facts:["Before unification, Italians spoke dozens of dialects — many still thrive today.","Dante's 700-year-old poetry helped turn the Tuscan dialect into modern Italian.","Musical instructions in sheet music worldwide are written in Italian."],
+   qs:[
+     {q:"Italian is the closest modern language to…",o:["Latin, the language of ancient Rome","Ancient Egyptian","Klingon"]},
+     {q:"Musicians everywhere use Italian words like 'piano' and 'forte', which mean…",o:["Soft and loud","Left and right","Sweet and sour"]},
+     {q:"The greeting 'ciao' originally meant…",o:["'I am your servant'","'Nice shoes'","'It's raining'"]}
+   ]},
+ { id:"ppl", em:"👨‍👩‍👧‍👦", title:"People",
+   ps:["Italy's <b>59 million</b> people put family first — Sunday lunch at the grandparents' (<i>nonni</i>) table is practically a law of nature, and Italy has one of Europe's oldest populations, full of energetic great-grandmothers. Neighbourhood life happens in the piazza, where everyone knows everyone.",
+       "Italian minds changed the world: <b>Galileo</b> pointed a telescope at the sky and became the father of modern science; <b>Maria Montessori</b>, one of Italy's first female doctors, invented a whole new way of teaching children that Montessori schools use worldwide today; and Leonardo and Michelangelo redefined what humans can create."],
+   facts:["Italy has more than 4,000 people aged over 100 — one of the world's highest numbers of centenarians.","Maria Montessori's portrait appeared on Italy's 1,000-lire banknote.","Galileo discovered four of Jupiter's moons with a telescope he built himself."],
+   qs:[
+     {q:"Galileo became the 'father of modern science' by studying the night sky with a…",o:["Telescope","Microwave","Fishing rod"]},
+     {q:"Maria Montessori is world-famous for revolutionising…",o:["How children are taught","Formula 1 racing","Pizza delivery"]},
+     {q:"In Italian family life, grandparents are lovingly called…",o:["Nonni","Ninjas","Baristas"]}
+   ]}
+]},
+ae:{ name:"United Arab Emirates", em:"🇦🇪", secs:[
+ { id:"hist", em:"🏺", title:"History",
+   ps:["For thousands of years, people here lived from the sea and the sands: <b>pearl diving</b> in summer, fishing, date farming, and camel caravans trading across the desert. Archaeologists have found Bronze Age tombs and ancient boats, proving this coast traded with Mesopotamia and India 4,000 years ago.",
+       "In the 1800s the small sheikhdoms made truces with Britain — becoming the 'Trucial States'. Everything changed when <b>oil</b> was discovered in 1958. On <b>2 December 1971</b>, <b>Sheikh Zayed</b> persuaded the emirates to unite as one nation; the seventh, Ras Al Khaimah, joined weeks later. In just 50 years, a land of fishing villages built some of the world's most futuristic cities."],
+   facts:["The UAE celebrates its birthday every 2 December — National Day — with fireworks and flag-covered cars.","Qasr Al Hosn fort in Abu Dhabi began as a single watchtower guarding a freshwater well.","Before money, pearl merchants weighed pearls with special brass scales and secret hand signals."],
+   qs:[
+     {q:"Before oil was discovered, this coast's greatest treasure came from…",o:["Pearl diving","Gold mines","Snowboarding"]},
+     {q:"The United Arab Emirates was founded as one nation in…",o:["1971","1291","2020"]},
+     {q:"The leader who united the seven emirates was…",o:["Sheikh Zayed","Julius Caesar","Napoleon"]}
+   ]},
+ { id:"geo", em:"🏜️", title:"Geography",
+   ps:["The UAE sits on the Arabian Peninsula's eastern corner, where golden desert meets the turquoise Gulf. Inland stretches the <b>Rub' al Khali</b> — the 'Empty Quarter' — the largest continuous sand desert on Earth, with dunes taller than 40-storey buildings. In the east rise the rugged Hajar mountains, topped by <b>Jebel Jais</b> (1,934 m), where it occasionally even hails!",
+       "With so little land by the sea, the Emirates simply <b>build new land</b>: Abu Dhabi's Yas and Saadiyat islands were shaped and expanded for museums and racetracks, and Dubai grew a palm-tree-shaped island visible from space. Summer is fierce — air above 45 °C — which is why life ducks indoors, and even bus stops are air-conditioned."],
+   facts:["The Empty Quarter could swallow France with room to spare.","Jebel Jais has the world's longest zipline — 2.8 km at up to 150 km/h.","Mangrove forests beside Abu Dhabi shelter flamingos, turtles and baby sharks."],
+   qs:[
+     {q:"The Rub' al Khali, south of Abu Dhabi, is the world's largest…",o:["Continuous sand desert","Rainforest","Ice sheet"]},
+     {q:"The UAE's highest mountain, in the Hajar range, is…",o:["Jebel Jais","Mount Everest","The Matterhorn"]},
+     {q:"Yas and Saadiyat, home to Ferrari World and the Louvre, are…",o:["Islands","Volcanoes","Caves"]}
+   ]},
+ { id:"cult", em:"☕", title:"Culture",
+   ps:["Emirati culture is built on desert <b>hospitality</b>: guests are honoured with sweet dates and tiny cups of <i>gahwa</i> (cardamom coffee) poured from a curved brass pot — and it's polite to accept at least one cup! The <b>majlis</b>, a gathering to talk, welcome guests and take advice, is so central to life that UNESCO lists it as world heritage.",
+       "Ancient passions thrive beside the skyscrapers: <b>falconry</b>, camel racing — where the tiny jockeys are now <b>robots</b> controlled from cars driving alongside! — traditional dhow sailing races, and henna painting for celebrations. During Ramadan, the holy month, families fast until sunset then gather for festive iftar meals."],
+   facts:["Racing camels can cost more than a sports car — champions are national celebrities.","The curved Arabic coffee pot, the dallah, appears on UAE coins.","Emirati perfume culture loves oud — a fragrant wood worth more than its weight in silver."],
+   qs:[
+     {q:"Guests in an Emirati home are traditionally welcomed with…",o:["Dates and cardamom coffee","Ice cubes","Homework"]},
+     {q:"In modern UAE camel racing, the jockeys riding the camels are…",o:["Small robots","Elephants","Grandfathers"]},
+     {q:"The traditional gathering for talking, welcoming guests and taking advice is the…",o:["Majlis","Disco","Traffic jam"]}
+   ]},
+ { id:"lang", em:"✒️", title:"Language",
+   ps:["The official language is <b>Arabic</b> — written elegantly from <b>right to left</b> in a flowing script that becomes art itself: <b>calligraphy</b> decorates mosques and palaces where pictures of people are not used. Because 200 nationalities live here, English is the shared everyday bridge, and signs are written in both.",
+       "Arabic has been quietly teaching English for centuries: <b>algebra</b>, <b>coffee</b>, <b>sugar</b>, <b>cotton</b>, <b>giraffe</b>, <b>lemon</b> and even <b>magazine</b> all arrived from Arabic! Learn two magic words for the trip: '<i>marhaba</i>' (hello) and '<i>shukran</i>' (thank you) — locals light up when visitors try."],
+   facts:["Arabic script has no capital letters — but letters change shape depending on where they sit in a word.","The numerals we use every day (1, 2, 3…) reached Europe through Arabic mathematicians.","Classical Arabic poetry contests are broadcast like talent shows — poets become stars."],
+   qs:[
+     {q:"Arabic is written…",o:["From right to left","From bottom to top","In spirals"]},
+     {q:"Which of these everyday English words originally came from Arabic?",o:["Algebra and coffee","Spaghetti and pizza","Igloo and kayak"]},
+     {q:"The art of beautiful decorative writing, seen all over mosques, is called…",o:["Calligraphy","Photography","Karaoke"]}
+   ]},
+ { id:"ppl", em:"🧑‍🚀", title:"People",
+   ps:["Around <b>10 million</b> people live in the UAE — and astonishingly, citizens (Emiratis) are only about one in ten; the rest have come from some <b>200 countries</b> to work and build, making it one of the most international societies ever created. Emirati men traditionally wear the white <i>kandura</i> robe, women the black <i>abaya</i>.",
+       "A young nation dreams big: in 2019 <b>Hazzaa AlMansoori</b> became the first Emirati astronaut in space, and in 2023 <b>Sultan Al Neyadi</b> — nicknamed the 'Sultan of Space' — spent six months on the International Space Station and became the first Arab to walk in space. The country even has ministers for happiness, tolerance and artificial intelligence!"],
+   facts:["More than 85% of UAE residents were born in another country.","Sultan Al Neyadi ran experiments — and answered schoolchildren's questions — from orbit.","The UAE's Mars probe 'Hope' studies Martian weather from orbit right now."],
+   qs:[
+     {q:"Roughly how many different nationalities live together in the UAE?",o:["About 200","Exactly 2","About 12"]},
+     {q:"In 2023 Sultan Al Neyadi became the first Arab astronaut to…",o:["Walk in space","Swim the English Channel","Climb Everest"]},
+     {q:"The traditional white robe worn by Emirati men is the…",o:["Kandura","Kimono","Tuxedo"]}
+   ]}
+]}};
+
+function qBlock(qq, qid, qi){
+  const isC = !!state.correct[qid];
+  const isF = !!state.failed[qid];
+  const wrongTxt = state.wrong[qid];
+  const opts = shuffle(qq.o.map((op,oi)=>({txt:op, correct:oi===0})));
+  const optHtml = opts.map(o=>{
+    const wasWrong = wrongTxt && o.txt===wrongTxt;
+    const disabled = isC || isF || wasWrong;
+    let cls = "opt";
+    if(isC && o.correct) cls += " right";
+    else if(wasWrong) cls += " wrong";
+    else if(isF) cls += " locked";
+    return `<button class="${cls}" data-q="${qid}" data-correct="${o.correct?1:0}" ${disabled?'disabled':''}>${o.txt}</button>`;
+  }).join("");
+  let msg="", mcls="qmsg";
+  if(isC){ msg="✓ Correct! +1 knowledge point"; mcls="qmsg ok"; }
+  else if(isF){ msg="❌ Out of tries — the answer stays secret. Reset the game to try this one again."; mcls="qmsg bad"; }
+  else if(wrongTxt){ msg="⚠️ One wrong already — this is your LAST try. Look carefully!"; mcls="qmsg warn"; }
+  return `<div class="q${isC?' correct':''}${isF?' failed':''}" id="q_${qid}">
+      <div class="qt"><span class="num">Q${qi+1}.</span> ${qq.q}</div>
+      <div class="opts">${optHtml}</div>
+      <div class="${mcls}">${msg}</div>
+    </div>`;
+}
+function secScore(cc, sec){
+  let n=0; sec.qs.forEach((_,qi)=>{ if(state.correct["k_"+cc+"_"+sec.id+"_"+qi]) n++; });
+  return n;
+}
+let curKC = "ch";
+function renderKnowledge(){
+  const c = KDATA[curKC];
+  let html = "";
+  c.secs.forEach(sec=>{
+    const sc = secScore(curKC, sec);
+    html += `<div class="ksec" data-ksec="${sec.id}">
+      <div class="ksec-h"><span class="arrow2">▶</span><span>${sec.em}</span><span>${sec.title} of ${c.name}</span>
+        <span class="score ${sc===3?'full':''}" id="ks_${curKC}_${sec.id}">${sc===3?'★':'⭐'} ${sc}/3</span></div>
+      <div class="ksec-body">
+        ${sec.ps.map(p=>`<p>${p}</p>`).join("")}
+        <ul>${sec.facts.map(f=>`<li>${f}</li>`).join("")}</ul>
+        <div class="kq-title">📝 Section quiz — 3 questions, 3 knowledge points</div>
+        ${sec.qs.map((qq,qi)=>qBlock(qq, "k_"+curKC+"_"+sec.id+"_"+qi, qi)).join("")}
+      </div>
+    </div>`;
+  });
+  document.getElementById("kpanel").innerHTML = html;
+  document.querySelectorAll("#kpanel p, #kpanel li").forEach(linkifyEl);
+}
 document.getElementById("ency").innerHTML =
-  `<div class="how"><h3>📚 Explorer's Encyclopedia</h3>
-   <p style="margin:4px 0 0">Everything about the places on our journey — read up like a real explorer! Words with a dotted underline open picture-stories, and the coloured stripe shows the country. 🗺️</p></div>` + ENCY;
+  `<div class="how"><h3>📚 Explorer's Encyclopedia — the Knowledge Game</h3>
+   <p style="margin:4px 0 0">Pick a country, open its five study files — History, Geography, Culture, Language, People — read like a real scholar, then take each section's <b>3-question quiz</b>. Every right answer = <b>1 knowledge point</b> (45 possible!). Same rules: two tries per question. 🧠</p></div>
+  <div class="kboard">
+    <div class="brow">
+      <div class="pts">🧠 Knowledge: <span class="n" id="kpoints">0</span></div>
+      <div class="badge-now" id="kbadgeNow"><span class="b">🎓</span> No title yet — start reading!</div>
+      <button class="reset" id="kresetBtn">↺ Reset</button>
+    </div>
+    <div class="ladder" id="kladder"></div>
+    <div class="banner" id="kbanner"></div>
+  </div>
+  <div class="kbtns">
+    <button class="kbtn on" data-kc="ch">🇨🇭 Switzerland</button>
+    <button class="kbtn" data-kc="it">🇮🇹 Italy</button>
+    <button class="kbtn" data-kc="ae">🇦🇪 UAE</button>
+  </div>
+  <div id="kpanel"></div>
+  <div class="encyhead">🗂️ Travel files — our cities &amp; places</div>` + ENCY;
+renderKnowledge();
+
+const ency = document.getElementById("ency");
+ency.addEventListener("click", e=>{
+  if(e.target.closest(".tp")) return;
+  if(e.target.closest("#kresetBtn")){
+    if(confirm("Start the Knowledge Game again from the beginning? (Your Quest points are kept.)")){
+      for(const map of [state.correct, state.failed, state.wrong]){
+        Object.keys(map).forEach(id=>{ if(id.startsWith("k_")) delete map[id]; });
+      }
+      save(); lastKTier = -2; renderKnowledge(); update();
+    }
+    return;
+  }
+  const kb = e.target.closest(".kbtn");
+  if(kb){ curKC = kb.dataset.kc;
+    document.querySelectorAll(".kbtn").forEach(b=>b.classList.toggle("on", b===kb));
+    renderKnowledge(); return; }
+  const kh = e.target.closest(".ksec-h");
+  if(kh){ kh.parentElement.classList.toggle("open"); return; }
+  tryAnswer(e);
+});
 
 /* ---------- tabs & jump navigation ---------- */
 function showTab(name){
@@ -692,17 +956,7 @@ document.addEventListener("click", e=>{
 }, true);
 
 /* ---------- interactions ---------- */
-game.addEventListener("click", e=>{
-  if(e.target.closest(".tp")) return;
-  const ch = e.target.closest("[data-choose]");
-  if(ch){
-    const id = ch.dataset.choose;
-    const act = ch.closest(".act");
-    if(!state.chosen[id]){ state.chosen[id]=true; act.classList.add("chosen"); ch.textContent="✓ Chosen"; }
-    else { delete state.chosen[id]; act.classList.remove("chosen"); ch.textContent="Choose this"; }
-    save(); update();
-    return;
-  }
+function tryAnswer(e){
   const opt = e.target.closest(".opt");
   if(opt && !opt.disabled){
     const qid = opt.dataset.q;
@@ -727,6 +981,19 @@ game.addEventListener("click", e=>{
       msg.textContent="❌ Out of tries — the answer stays secret. Reset the game to try this one again."; msg.className="qmsg bad";
     }
   }
+}
+game.addEventListener("click", e=>{
+  if(e.target.closest(".tp")) return;
+  const ch = e.target.closest("[data-choose]");
+  if(ch){
+    const id = ch.dataset.choose;
+    const act = ch.closest(".act");
+    if(!state.chosen[id]){ state.chosen[id]=true; act.classList.add("chosen"); ch.textContent="✓ Chosen"; }
+    else { delete state.chosen[id]; act.classList.remove("chosen"); ch.textContent="Choose this"; }
+    save(); update();
+    return;
+  }
+  tryAnswer(e);
 });
 
 document.getElementById("resetBtn").addEventListener("click", ()=>{
@@ -735,9 +1002,37 @@ document.getElementById("resetBtn").addEventListener("click", ()=>{
   }
 });
 
+let lastKTier = -2;
 function update(){
-  const points = Object.keys(state.correct).length;
+  const allIds = Object.keys(state.correct);
+  const kpoints = allIds.filter(i=>i.startsWith("k_")).length;
+  const points = allIds.length - kpoints;
   document.getElementById("points").textContent = points;
+  /* knowledge board */
+  const kp = document.getElementById("kpoints");
+  if(kp){
+    kp.textContent = kpoints;
+    const kt = KTIERS.find(t=>kpoints>=t.min);
+    document.getElementById("kbadgeNow").innerHTML = kt
+      ? `<span class="b">${kt.em}</span> Title: <b>${kt.name}</b>`
+      : `<span class="b">🎓</span> No title yet — start reading!`;
+    document.getElementById("kladder").innerHTML = KLADDER.map(l=>
+      `<div class="rung ${kpoints>=l.min?'on':''}"><span class="e">${l.em}</span>${l.name}<small>${l.min}+ pts</small></div>`).join("");
+    const kIdx = kt ? KTIERS.indexOf(kt) : -1;
+    const kb = document.getElementById("kbanner");
+    if(kt && kIdx!==lastKTier && lastKTier!==-2){
+      kb.innerHTML = `🎉 Amazing! You earned the title <b>${kt.name}</b>! ${kt.em}`;
+      kb.classList.add("show");
+    }
+    lastKTier = kIdx;
+    /* refresh open section score chips */
+    if(typeof KDATA!=="undefined" && KDATA[curKC]){
+      KDATA[curKC].secs.forEach(sec=>{
+        const el=document.getElementById("ks_"+curKC+"_"+sec.id);
+        if(el){ const sc=secScore(curKC,sec); el.textContent=`${sc===3?'★':'⭐'} ${sc}/3`; el.classList.toggle("full", sc===3); }
+      });
+    }
+  }
   const tier = TIERS.find(t=>points>=t.min);
   const bn = document.getElementById("badgeNow");
   bn.innerHTML = tier ? `<span class="b">${tier.em}</span> Badge: <b>${tier.name}</b>` : `<span class="b">🎯</span> No badge yet — keep exploring!`;

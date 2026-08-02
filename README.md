@@ -8,7 +8,7 @@ Malika chooses adventures in each place, cracks challenge questions on history, 
 1. Each destination has **5–6 adventures** (16 in total). Choose at least **one in every place** — Lugano, Milan and Abu Dhabi.
 2. Choosing an adventure opens **5 challenge questions** (80 in total). These are proper Year-6-level brain-teasers — some can only be cracked by exploring and observing on location.
 3. Words with a **dotted underline** (Leonardo da Vinci, Lake Como, falconry…) open illustrated mini-stories — 13 discover-topics with maps and drawings — so you can research before you answer.
-4. The **📚 Encyclopedia tab** has structured entries on every city *and* country (Switzerland, Lugano, Lake Como, Italy, Milan, UAE, Abu Dhabi): history, culture & people, exciting facts, and a surprising "Did you know?" for each.
+4. The **📚 Encyclopedia tab** is a second game — the **Knowledge Game**. Pick a country (Switzerland, Italy or the UAE) and open its five study files: **History, Geography, Culture, Language, People**. Each file ends in a **3-question quiz** worth up to 3 knowledge points (45 possible). Knowledge titles: 📖 **10+** Bright Bookworm · 🦉 **15+** Wise Owl · 🧠 **20+** Brainbox Champion · 🌍 **25+** Professor of the Planet. Below the study files sit "Travel files" on every city, each with exciting facts and a surprising "Did you know?".
 5. **Two tries per question.** One wrong shows a *last try* warning; a second wrong locks the question without revealing the answer — only a full Reset reopens it.
 6. Each correct answer = **1 point**. Badges:
    - 🌟 **10+** — Young Explorer
