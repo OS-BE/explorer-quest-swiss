@@ -310,7 +310,15 @@ const TOPICS = {
       "Traditional <b>Islamic art</b> usually avoids picturing people or animals in holy places. Instead, artists perfected three glories: <b>geometry</b> (endless interlocking stars and polygons), <b>arabesques</b> (flowing plant patterns), and <b>calligraphy</b> — turning the Arabic words of the Qur'an into breathtaking decoration. The repeating, never-ending patterns are meant to hint at infinity.",
       "In every mosque, a niche called the <b>mihrab</b> marks the <b>qibla</b> — the direction of Mecca, which all Muslims face in prayer. At the Grand Mosque, look down as well as up: the prayer hall's flowered carpet is the largest hand-knotted carpet in the world, made by around 1,200 weavers."
     ],
-    look:"Find one star pattern at the mosque and try to trace a single line with your eyes — in true Islamic geometry, it loops forever without ending."}
+    look:"Find one star pattern at the mosque and try to trace a single line with your eyes — in true Islamic geometry, it loops forever without ending."},
+  botta:{ title:"Mario Botta & the mountain chapel", em:"🏗️",
+    triggers:["Mario Botta","Botta"],
+    svg:`<svg viewBox="0 0 220 130" width="340"><path d="M0 95 L60 55 L110 70 L170 40 L220 60 L220 130 L0 130 Z" fill="#8fb48f" stroke="#5d7a5d" stroke-width="2"/><g transform="translate(120,38)"><rect x="-52" y="24" width="52" height="8" fill="#b78a5e" stroke="#7a5a38" stroke-width="2"/><line x1="-46" y1="32" x2="-46" y2="44" stroke="#7a5a38" stroke-width="3"/><line x1="-28" y1="32" x2="-28" y2="48" stroke="#7a5a38" stroke-width="3"/><line x1="-10" y1="32" x2="-10" y2="52" stroke="#7a5a38" stroke-width="3"/><circle cx="14" cy="18" r="22" fill="#c9a26a" stroke="#7a5a38" stroke-width="2.5"/><path d="M-8 18 A22 22 0 0 1 36 18" fill="#d9c8a8" stroke="#7a5a38" stroke-width="2"/><rect x="10" y="6" width="8" height="24" fill="#fff7e3" stroke="#7a5a38"/><line x1="14" y1="-12" x2="14" y2="-4" stroke="#7a5a38" stroke-width="3"/><line x1="9" y1="-8" x2="19" y2="-8" stroke="#7a5a38" stroke-width="3"/></g><text x="110" y="125" font-size="9" text-anchor="middle" fill="#5d7a5d">a chapel that juts from the ridge like a bridge</text></svg>`,
+    story:[
+      "Mario Botta, born in 1943 just south of Lugano, is Ticino's most famous modern architect — his powerful geometric buildings of brick and stone stand from San Francisco (the SFMOMA museum) to South Korea. He believes a building should feel rooted to its place, 'like it grew from the ground'.",
+      "On Monte Tamaro's ridge he built one of his masterpieces: the chapel of <b>Santa Maria degli Angeli</b> (finished 1996), a cylinder of purple-grey porphyry stone with a long walkway that <b>juts out from the mountainside like a bridge into the sky</b>. You can walk right along its roof to a viewpoint hanging over the valley — architecture you can climb on!"
+    ],
+    look:"Walk the rooftop walkway to the very end, then step inside and count the tiny windows that light the round chapel like stars."}
 };
 
 /* ============ GAME DATA (correct answer FIRST; shuffled on screen) ============ */
@@ -357,6 +365,14 @@ const DATA = [
           {q:"Lugano's most famous fresco was painted by Bernardino Luini, an artist strongly influenced by which Milanese genius? Leonardo da Vinci, of course — but what was Luini's huge Lugano fresco about?",o:["The Passion (crucifixion) of Christ","A football match","A spaceship launch"]},
           {q:"Renaissance artists were usually paid by rich families or the Church. Someone who funds an artist is called a…",o:["Patron","Tourist","Referee"]},
           {q:"The large round stained-glass window often set above a cathedral's main door is a…",o:["Rose window","Porthole","Skylight"]}
+        ]},
+      { id:"lu_tamaro", em:"🛷", title:"Monte Tamaro — gondola, alpine coaster & Botta's chapel",
+        qs:[
+          {q:"On the alpine coaster you squeeze brake levers that press pads against the rail. The force that slows your sled is…",o:["Friction","Magnetism","Sunlight"]},
+          {q:"The bold stone chapel of Santa Maria degli Angeli on the ridge was designed by Ticino's world-famous modern architect…",o:["Mario Botta","Antoni Gaudí","Leonardo da Vinci"]},
+          {q:"Alpe Foppa sits about 1,250 m higher than Lugano. Using the mountain-air rule you learned, about how much cooler should it feel up there?",o:["Around 8 °C cooler","Exactly the same","40 °C warmer"]},
+          {q:"From Tamaro a famous high path leads along the ridge to Monte Lema. A mountain 'ridge' is…",o:["The crest line where two slopes meet","An underground tunnel","A type of cable car"]},
+          {q:"A sharp whistle in the alpine meadows is probably a marmot! Why do marmots whistle?",o:["To warn their family of danger","To attract tourists","Because they love music"]}
         ]}
     ]},
   { key:"milan", flag:"ITALY", title:"🏰 Milan",
